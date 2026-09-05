@@ -38,19 +38,56 @@ These are high risk of firing mid-word (typing "eject" contains "j"), so:
 - For triggers of **2+ characters**, achieve this with `propagate_case: true`
   and a lowercase `replace` as the base form (espanso derives the
   capitalized/uppercase variants from it).
-- **Gotcha — single-character triggers:** `propagate_case` decides the case
-  style from the trigger's first *two* characters (both upper → ALL CAPS,
-  first upper + second lower → Capitalize). A single-character trigger has no
-  second character to check, so espanso falls back to ALL CAPS — e.g. trigger
-  `j` typed as `J` expands to "AND", not "And". So for single-character
-  triggers, don't use `propagate_case`. Instead define the lowercase and
-  capitalized forms as two explicit sibling matches (e.g. `j` → "and" and
-  `J` → "And"), placed next to each other in the file for readability, with
-  the pair still slotted alphabetically by letter among the other matches.
+- **Gotcha — triggers with only one actual letter:** `propagate_case` decides
+  the case style from the trigger's first *two* characters (both upper → ALL
+  CAPS, first upper + second lower → Capitalize). A trigger with only one
+  actual letter has no second letter to check, so espanso falls back to ALL
+  CAPS. This hits plain single-character triggers (`j` typed as `J` expands
+  to "AND", not "And") *and* punctuation-prefixed single-letter triggers
+  like the `;`-prefixed group (`;w` typed as `;W` would expand to "WHAT", not
+  "What") — the leading punctuation doesn't count as a letter either. So for
+  any trigger with only one real letter, don't use `propagate_case`. Instead
+  define the lowercase and capitalized forms as two explicit sibling matches
+  (e.g. `j` → "and" and `J` → "And"; `;w` → "what" and `;W` → "What"), placed
+  next to each other in the file for readability, with the pair still
+  slotted alphabetically among the other matches.
 - Only skip flexible capitalization entirely when a match must *always*
   output one fixed capitalization regardless of how it's typed, and document
   why inline. The one current exception is `i`/`I` → "I" (first-person
   singular is always capitalized either way).
+
+## Plural nouns
+
+- When adding a shorthand match for a noun that has a common plural, also add
+  the plural as its own sibling match: take the singular trigger and append
+  `s`, with `replace` set to the plural word (e.g. `qn` → "question" and
+  `qns` → "questions"; `th` → "thing" and `ths` → "things"). Alphabetical
+  ordering already places the `s`-suffixed trigger right after its singular,
+  so no special placement is needed.
+- Only skip the plural sibling when the word doesn't pluralize normally, or a
+  plural form isn't a natural fit (e.g. mass nouns) — no need to force it.
+
+## Verb 3rd-person conjugation
+
+- Same idea as plural nouns: when adding a shorthand match for a verb, also
+  add its 3rd-person-singular ("he/she/it") form as a sibling match, by
+  appending `s` to the base trigger (e.g. `st` → "start" and `sts` →
+  "starts"; `bg` → "begin" and `bgs` → "begins"). Alphabetical ordering
+  already places it right after the base form.
+- Skip it for verbs whose 3rd-person form isn't a plain `+s` (e.g. "have" →
+  "has", "be" → "is" — those are already covered by their own dedicated
+  matches) or where it wouldn't be a natural fit.
+
+## Newlines in a replacement
+
+- A `replace` containing `\n` injects by default as a simulated Enter
+  keypress, which can trigger unwanted side effects in the target app (e.g.
+  submitting a chat message instead of just adding a line break).
+- If a match needs a literal newline without that side effect, add
+  `force_mode: clipboard` to that match. This overrides the injection
+  backend for just that one match (pasting the text instead of simulating
+  keystrokes), leaving every other match on the default backend. See the
+  `;lkj` match in `match/base.yml` for an example.
 
 ## General
 

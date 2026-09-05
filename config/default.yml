@@ -49,6 +49,14 @@ toggle_key: RIGHT_SHIFT
 # at the cost of higher memory usage.
 # max_regex_buffer_size: 30
 
+# --- Undo backspace
+
+# By default espanso "reverts" an expansion if you press Backspace right
+# after it (deleting the whole replacement and restoring the trigger text).
+# Disabled per request - Backspace should behave normally after an
+# expansion, not undo it.
+undo_backspace: false
+
 # --- Word separators
 
 # Default list minus "[" and "]" - brackets being separators caused

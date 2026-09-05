@@ -154,6 +154,14 @@ matches:
     replace: "Of"
     word: true
 
+  - trigger: "p"
+    replace: "put"
+    word: true
+
+  - trigger: "P"
+    replace: "Put"
+    word: true
+
   - trigger: "r"
     replace: "are"
     word: true
@@ -317,3 +325,641 @@ matches:
   - trigger: ";;"
     replace: "?"
     right_word: true
+
+  # Markdown horizontal rule (three dashes) on its own line, e.g. to divide
+  # sections while drafting a message to an LLM chat UI. force_mode:
+  # clipboard scoped to just this match - a replacement containing "\n"
+  # otherwise injects via a simulated Enter keypress, which submits the
+  # message in a chat box instead of adding a line break; pasting via the
+  # clipboard avoids firing that Enter keydown. See CLAUDE.md.
+  - trigger: ";lkj"
+    replace: "\n---\n"
+    word: true
+    force_mode: clipboard
+
+  # --- Question words ---
+  # WH-question words and "how much"/"how many", grouped together since
+  # they're all interrogatives. word: true to avoid mid-word firing.
+
+  - trigger: "hm"
+    replace: "how much"
+    word: true
+    propagate_case: true
+
+  - trigger: "hmn"
+    replace: "how many"
+    word: true
+    propagate_case: true
+
+  - trigger: "wh"
+    replace: "who"
+    word: true
+    propagate_case: true
+
+  - trigger: "wn"
+    replace: "when"
+    word: true
+    propagate_case: true
+
+  - trigger: "wr"
+    replace: "where"
+    word: true
+    propagate_case: true
+
+  - trigger: "ww"
+    replace: "what"
+    word: true
+    propagate_case: true
+
+  - trigger: "wy"
+    replace: "why"
+    word: true
+    propagate_case: true
+
+  # --- Short mnemonic word/phrase abbreviations ---
+  # Multi-letter shorthand for common words/phrases not otherwise covered.
+  # word: true to avoid mid-word firing (e.g. "th" inside "think"); 2+ char
+  # triggers, so propagate_case + lowercase base handles capitalization
+  # per CLAUDE.md. Where a noun has a common plural, or a verb has a common
+  # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
+  # trigger (falls out alphabetically adjacent to the base, e.g. kw/kwg,
+  # th/ths, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks).
+
+  - trigger: "aa"
+    replace: "any"
+    word: true
+    propagate_case: true
+
+  - trigger: "aaw"
+    replace: "anyway"
+    word: true
+    propagate_case: true
+
+  - trigger: "ab"
+    replace: "about"
+    word: true
+    propagate_case: true
+
+  - trigger: "actly"
+    replace: "actually"
+    word: true
+    propagate_case: true
+
+  - trigger: "ae"
+    replace: "able to"
+    word: true
+    propagate_case: true
+
+  - trigger: "ar"
+    replace: "after"
+    word: true
+    propagate_case: true
+
+  - trigger: "ath"
+    replace: "anything"
+    word: true
+    propagate_case: true
+
+  - trigger: "atho"
+    replace: "although"
+    word: true
+    propagate_case: true
+
+  - trigger: "aw"
+    replace: "always"
+    word: true
+    propagate_case: true
+
+  - trigger: "bf"
+    replace: "before"
+    word: true
+    propagate_case: true
+
+  - trigger: "bg"
+    replace: "begin"
+    word: true
+    propagate_case: true
+
+  - trigger: "bgs"
+    replace: "begins"
+    word: true
+    propagate_case: true
+
+  - trigger: "bn"
+    replace: "been"
+    word: true
+    propagate_case: true
+
+  - trigger: "bt"
+    replace: "between"
+    word: true
+    propagate_case: true
+
+  - trigger: "ch"
+    replace: "change"
+    word: true
+    propagate_case: true
+
+  - trigger: "chs"
+    replace: "changes"
+    word: true
+    propagate_case: true
+
+  - trigger: "cm"
+    replace: "come"
+    word: true
+    propagate_case: true
+
+  - trigger: "com"
+    replace: "comment"
+    word: true
+    propagate_case: true
+
+  - trigger: "curr"
+    replace: "current"
+    word: true
+    propagate_case: true
+
+  - trigger: "eth"
+    replace: "everything"
+    word: true
+    propagate_case: true
+
+  - trigger: "ev"
+    replace: "every"
+    word: true
+    propagate_case: true
+
+  - trigger: "evb"
+    replace: "everybody"
+    word: true
+    propagate_case: true
+
+  - trigger: "evo"
+    replace: "everyone"
+    word: true
+    propagate_case: true
+
+  - trigger: "gd"
+    replace: "good"
+    word: true
+    propagate_case: true
+
+  - trigger: "gv"
+    replace: "give"
+    word: true
+    propagate_case: true
+
+  - trigger: "hp"
+    replace: "help"
+    word: true
+    propagate_case: true
+
+  - trigger: "hv"
+    replace: "have"
+    word: true
+    propagate_case: true
+
+  - trigger: "imp"
+    replace: "important"
+    word: true
+    propagate_case: true
+
+  - trigger: "impc"
+    replace: "importance"
+    word: true
+    propagate_case: true
+
+  - trigger: "ins"
+    replace: "instead"
+    word: true
+    propagate_case: true
+
+  - trigger: "kk"
+    replace: "week"
+    word: true
+    propagate_case: true
+
+  - trigger: "kw"
+    replace: "know"
+    word: true
+    propagate_case: true
+
+  - trigger: "kwg"
+    replace: "knowledge"
+    word: true
+    propagate_case: true
+
+  - trigger: "lk"
+    replace: "like"
+    word: true
+    propagate_case: true
+
+  - trigger: "lks"
+    replace: "likes"
+    word: true
+    propagate_case: true
+
+  - trigger: "ll"
+    replace: "will"
+    word: true
+    propagate_case: true
+
+  - trigger: "mb"
+    replace: "maybe"
+    word: true
+    propagate_case: true
+
+  - trigger: "mk"
+    replace: "make"
+    word: true
+    propagate_case: true
+
+  - trigger: "mo"
+    replace: "more"
+    word: true
+    propagate_case: true
+
+  - trigger: "mth"
+    replace: "month"
+    word: true
+    propagate_case: true
+
+  - trigger: "nd"
+    replace: "need"
+    word: true
+    propagate_case: true
+
+  - trigger: "nds"
+    replace: "needs"
+    word: true
+    propagate_case: true
+
+  - trigger: "nn"
+    replace: "not"
+    word: true
+    propagate_case: true
+
+  - trigger: "noth"
+    replace: "nothing"
+    word: true
+    propagate_case: true
+
+  - trigger: "nv"
+    replace: "never"
+    word: true
+    propagate_case: true
+
+  - trigger: "oo"
+    replace: "other"
+    word: true
+    propagate_case: true
+
+  - trigger: "ps"
+    replace: "please"
+    word: true
+    propagate_case: true
+
+  - trigger: "qn"
+    replace: "question"
+    word: true
+    propagate_case: true
+
+  - trigger: "qns"
+    replace: "questions"
+    word: true
+    propagate_case: true
+
+  - trigger: "sb"
+    replace: "somebody"
+    word: true
+    propagate_case: true
+
+  - trigger: "ss"
+    replace: "screenshot"
+    word: true
+    propagate_case: true
+
+  - trigger: "sss"
+    replace: "screenshots"
+    word: true
+    propagate_case: true
+
+  - trigger: "st"
+    replace: "start"
+    word: true
+    propagate_case: true
+
+  - trigger: "sth"
+    replace: "something"
+    word: true
+    propagate_case: true
+
+  - trigger: "sts"
+    replace: "starts"
+    word: true
+    propagate_case: true
+
+  - trigger: "td"
+    replace: "today"
+    word: true
+    propagate_case: true
+
+  - trigger: "th"
+    replace: "thing"
+    word: true
+    propagate_case: true
+
+  - trigger: "tho"
+    replace: "though"
+    word: true
+    propagate_case: true
+
+  - trigger: "thr"
+    replace: "through"
+    word: true
+    propagate_case: true
+
+  - trigger: "ths"
+    replace: "things"
+    word: true
+    propagate_case: true
+
+  - trigger: "tk"
+    replace: "think"
+    word: true
+    propagate_case: true
+
+  - trigger: "tm"
+    replace: "time"
+    word: true
+    propagate_case: true
+
+  - trigger: "tms"
+    replace: "times"
+    word: true
+    propagate_case: true
+
+  - trigger: "tn"
+    replace: "then"
+    word: true
+    propagate_case: true
+
+  - trigger: "tw"
+    replace: "tomorrow"
+    word: true
+    propagate_case: true
+
+  # "u" (you) + "ae" ("able to") -> "unable to"
+  - trigger: "uae"
+    replace: "unable to"
+    word: true
+    propagate_case: true
+
+  - trigger: "ur"
+    replace: "your"
+    word: true
+    propagate_case: true
+
+  - trigger: "uu"
+    replace: "but"
+    word: true
+    propagate_case: true
+
+  - trigger: "wk"
+    replace: "work"
+    word: true
+    propagate_case: true
+
+  - trigger: "wo"
+    replace: "without"
+    word: true
+    propagate_case: true
+
+  - trigger: "wt"
+    replace: "want"
+    word: true
+    propagate_case: true
+
+  - trigger: "wth"
+    replace: "whether"
+    word: true
+    propagate_case: true
+
+  - trigger: "yr"
+    replace: "year"
+    word: true
+    propagate_case: true
+
+  - trigger: "yy"
+    replace: "they"
+    word: true
+    propagate_case: true
+
+  # --- Modal & auxiliary verb forms (with negative contractions) ---
+  # Modal verbs (can/will are already covered by the single-letter "c"/"ll"
+  # matches above) plus "did"/"does"/"don't" to round out the auxiliaries.
+  # Each base trigger's negative contraction gets a sibling trigger with an
+  # "n" appended (e.g. "sh" -> "should", "shn" -> "shouldn't"), which falls
+  # out alphabetically adjacent to the base - same convention as the plural
+  # noun / 3rd-person verb siblings elsewhere in this file. "rn" follows the
+  # same "n"-suffix pattern off the "r" single-letter match ("are") above.
+  # "rr" (doubled "r", "are") -> "were" since "wr" was already taken by
+  # "where" in the Question words group.
+
+  - trigger: "cl"
+    replace: "could"
+    word: true
+    propagate_case: true
+
+  - trigger: "cln"
+    replace: "couldn't"
+    word: true
+    propagate_case: true
+
+  # "c" (can, single-letter group) + "n" -> "can't", same pattern as the
+  # other "n"-suffixed negatives in this group.
+  - trigger: "cn"
+    replace: "can't"
+    word: true
+    propagate_case: true
+
+  - trigger: "dd"
+    replace: "did"
+    word: true
+    propagate_case: true
+
+  - trigger: "ddn"
+    replace: "didn't"
+    word: true
+    propagate_case: true
+
+  - trigger: "dn"
+    replace: "don't"
+    word: true
+    propagate_case: true
+
+  - trigger: "ds"
+    replace: "does"
+    word: true
+    propagate_case: true
+
+  - trigger: "dsn"
+    replace: "doesn't"
+    word: true
+    propagate_case: true
+
+  - trigger: "mu"
+    replace: "must"
+    word: true
+    propagate_case: true
+
+  - trigger: "mun"
+    replace: "mustn't"
+    word: true
+    propagate_case: true
+
+  - trigger: "rn"
+    replace: "aren't"
+    word: true
+    propagate_case: true
+
+  - trigger: "rr"
+    replace: "were"
+    word: true
+    propagate_case: true
+
+  - trigger: "sh"
+    replace: "should"
+    word: true
+    propagate_case: true
+
+  - trigger: "shn"
+    replace: "shouldn't"
+    word: true
+    propagate_case: true
+
+  # "s" (is, single-letter group) + "n" -> "isn't", same pattern.
+  - trigger: "sn"
+    replace: "isn't"
+    word: true
+    propagate_case: true
+
+  - trigger: "wl"
+    replace: "would"
+    word: true
+    propagate_case: true
+
+  - trigger: "wln"
+    replace: "wouldn't"
+    word: true
+    propagate_case: true
+
+  # --- Contractions (pronoun + verb) ---
+  # Pronoun/word shorthand plus an appended letter for the contracted verb:
+  # "d"->'d, "ll"->'ll, "r"/"rr"->'re, "v"->'ve, tacked onto "i" (I),
+  # "u"/"ur" (you), "w" (we), or "yy" (they).
+  # "id"/"ill"/"im"/"iv" always output a capital "I" regardless of typed
+  # case - same fixed-capitalization exception as "i"/"I" in the
+  # single-letter group (see Capitalization in CLAUDE.md) - so no
+  # propagate_case on those four.
+
+  - trigger: "id"
+    replace: "I'd"
+    word: true
+
+  - trigger: "ill"
+    replace: "I'll"
+    word: true
+
+  - trigger: "im"
+    replace: "I'm"
+    word: true
+
+  - trigger: "iv"
+    replace: "I've"
+    word: true
+
+  - trigger: "ud"
+    replace: "you'd"
+    word: true
+    propagate_case: true
+
+  - trigger: "ull"
+    replace: "you'll"
+    word: true
+    propagate_case: true
+
+  - trigger: "urr"
+    replace: "you're"
+    word: true
+    propagate_case: true
+
+  - trigger: "uv"
+    replace: "you've"
+    word: true
+    propagate_case: true
+
+  - trigger: "wd"
+    replace: "we'd"
+    word: true
+    propagate_case: true
+
+  - trigger: "wll"
+    replace: "we'll"
+    word: true
+    propagate_case: true
+
+  - trigger: "wrr"
+    replace: "we're"
+    word: true
+    propagate_case: true
+
+  - trigger: "wv"
+    replace: "we've"
+    word: true
+    propagate_case: true
+
+  - trigger: "yyd"
+    replace: "they'd"
+    word: true
+    propagate_case: true
+
+  - trigger: "yyll"
+    replace: "they'll"
+    word: true
+    propagate_case: true
+
+  - trigger: "yyr"
+    replace: "they're"
+    word: true
+    propagate_case: true
+
+  - trigger: "yyv"
+    replace: "they've"
+    word: true
+    propagate_case: true
+
+  # --- Keyboard symbol shortcuts ---
+  # ";" + key name expands to that key's Mac symbol. No propagate_case -
+  # these are fixed glyphs, not case-derivable text.
+
+  - trigger: ";alt"
+    replace: "⌥"
+    word: true
+
+  - trigger: ";bs"
+    replace: "⌫"
+    word: true
+
+  - trigger: ";cmd"
+    replace: "⌘"
+    word: true
+
+  - trigger: ";ctrl"
+    replace: "⌃"
+    word: true
+
+  - trigger: ";shift"
+    replace: "⇧"
+    word: true
