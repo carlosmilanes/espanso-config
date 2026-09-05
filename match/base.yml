@@ -242,14 +242,21 @@ matches:
     word: true
     propagate_case: true
 
-  # --- Letter + "[" contractions ---
-  # Single-letter shorthand (see the single-letter group above) plus "["
-  # to tack on "'s"/"let's". word: true (both sides bounded), matching the
-  # single-letter group's convention, since these are typed as standalone
-  # tokens rather than suffixes glued onto other words.
+  # --- Shorthand + "[" contractions ---
+  # A word's shorthand trigger plus "[" to tack on "'s"/"let's" - the base is
+  # usually a single-letter trigger (see that group above), but "ww[" builds
+  # on the two-letter "ww" question-word trigger ("what"). word: true (both
+  # sides bounded), matching the single-letter group's convention, since
+  # these are typed as standalone tokens rather than suffixes glued onto
+  # other words.
 
   - trigger: "l["
     replace: "let's"
+    word: true
+    propagate_case: true
+
+  - trigger: "ww["
+    replace: "what's"
     word: true
     propagate_case: true
 
@@ -348,6 +355,11 @@ matches:
 
   - trigger: "hmn"
     replace: "how many"
+    word: true
+    propagate_case: true
+
+  - trigger: "wc"
+    replace: "which"
     word: true
     propagate_case: true
 
@@ -456,7 +468,7 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "bt"
+  - trigger: "bw"
     replace: "between"
     word: true
     propagate_case: true
@@ -496,6 +508,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "cx"
+    replace: "context"
+    word: true
+    propagate_case: true
+
+  - trigger: "cxs"
+    replace: "contexts"
+    word: true
+    propagate_case: true
+
   - trigger: "dif"
     replace: "different"
     word: true
@@ -518,6 +540,16 @@ matches:
 
   - trigger: "dls"
     replace: "deletes"
+    word: true
+    propagate_case: true
+
+  - trigger: "efft"
+    replace: "efficient"
+    word: true
+    propagate_case: true
+
+  - trigger: "effv"
+    replace: "effective"
     word: true
     propagate_case: true
 
@@ -551,6 +583,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "fr"
+    replace: "from"
+    word: true
+    propagate_case: true
+
   - trigger: "gd"
     replace: "good"
     word: true
@@ -573,6 +610,11 @@ matches:
 
   - trigger: "hps"
     replace: "helps"
+    word: true
+    propagate_case: true
+
+  - trigger: "hr"
+    replace: "here"
     word: true
     propagate_case: true
 
@@ -608,6 +650,16 @@ matches:
 
   - trigger: "kks"
     replace: "weeks"
+    word: true
+    propagate_case: true
+
+  - trigger: "kp"
+    replace: "keep"
+    word: true
+    propagate_case: true
+
+  - trigger: "kps"
+    replace: "keeps"
     word: true
     propagate_case: true
 
@@ -681,6 +733,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "moo"
+    replace: "most"
+    word: true
+    propagate_case: true
+
   - trigger: "mth"
     replace: "month"
     word: true
@@ -688,6 +745,16 @@ matches:
 
   - trigger: "mths"
     replace: "months"
+    word: true
+    propagate_case: true
+
+  - trigger: "mv"
+    replace: "move"
+    word: true
+    propagate_case: true
+
+  - trigger: "mvs"
+    replace: "moves"
     word: true
     propagate_case: true
 
@@ -796,6 +863,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "thd"
+    replace: "thread"
+    word: true
+    propagate_case: true
+
+  - trigger: "thds"
+    replace: "threads"
+    word: true
+    propagate_case: true
+
   - trigger: "tho"
     replace: "though"
     word: true
@@ -864,6 +941,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "ul"
+    replace: "until"
+    word: true
+    propagate_case: true
+
   - trigger: "ur"
     replace: "your"
     word: true
@@ -871,6 +953,12 @@ matches:
 
   - trigger: "uu"
     replace: "but"
+    word: true
+    propagate_case: true
+
+  # No "was" plural sibling: that trigger would collide with the word "was".
+  - trigger: "wa"
+    replace: "way"
     word: true
     propagate_case: true
 
@@ -1100,6 +1188,32 @@ matches:
 
   - trigger: "yyv"
     replace: "they've"
+    word: true
+    propagate_case: true
+
+  # --- Reflexive pronouns ---
+  # -self / -selves forms. Trigger is loosely the pronoun's shorthand plus
+  # "s" (singular, -self) or "ss" (plural, -selves). "himself"/"herself"/
+  # "itself"/"yourselves" are omitted for now - add as needed. word: true to
+  # avoid mid-word firing; 2+ char triggers so propagate_case handles case.
+
+  - trigger: "ms"
+    replace: "myself"
+    word: true
+    propagate_case: true
+
+  - trigger: "oss"
+    replace: "ourselves"
+    word: true
+    propagate_case: true
+
+  - trigger: "tmss"
+    replace: "themselves"
+    word: true
+    propagate_case: true
+
+  - trigger: "ys"
+    replace: "yourself"
     word: true
     propagate_case: true
 
