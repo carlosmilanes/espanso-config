@@ -114,6 +114,14 @@ matches:
     replace: "And"
     word: true
 
+  - trigger: "k"
+    replace: "the"
+    word: true
+
+  - trigger: "K"
+    replace: "The"
+    word: true
+
   - trigger: "l"
     replace: "let"
     word: true
@@ -185,3 +193,42 @@ matches:
   - trigger: "W"
     replace: "With"
     word: true
+
+  - trigger: "x"
+    replace: "that"
+    word: true
+
+  - trigger: "X"
+    replace: "That"
+    word: true
+
+  - trigger: "z"
+    replace: "this"
+    word: true
+
+  - trigger: "Z"
+    replace: "This"
+    word: true
+
+  # --- Doubled-letter plural demonstratives ---
+  # Doubling the single-letter trigger gives the plural of that word
+  # (x/xx = that/those, z/zz = this/these). 2+ character triggers, so
+  # capitalization uses propagate_case with a lowercase base form (see
+  # .claude/CLAUDE.md), unlike the single-letter matches above.
+
+  - trigger: "xx"
+    replace: "those"
+    word: true
+    propagate_case: true
+
+  - trigger: "zz"
+    replace: "these"
+    word: true
+    propagate_case: true
+
+  # --- Demonstrative contractions ---
+
+  - trigger: "xs"
+    replace: "that's"
+    word: true
+    propagate_case: true
