@@ -59,7 +59,15 @@ the general index.
 
 ## Gotchas / version notes
 
-*(Empty so far — append findings here as we hit them, e.g. version-specific
-quirks, macOS-specific permission issues, or places where this user's actual
-behavior diverged from what the docs describe. Include the Espanso version
-and OS when it's version-dependent.)*
+- **`propagate_case` misfires on single-character triggers.** Confirmed on
+  macOS (Darwin), current espanso config in this repo. `propagate_case`
+  infers capitalization style from the trigger's first *two* characters
+  (both upper → ALL CAPS, first upper + second lower → Capitalize-first).
+  With a single-character trigger there's no second character, so espanso
+  treats a typed-uppercase single letter as ALL CAPS: trigger `j` → "and",
+  typed as `J`, expanded to "AND" instead of the expected "And". Fix used in
+  this repo: don't use `propagate_case` on single-character triggers; define
+  the lowercase and capitalized forms as two explicit sibling matches
+  instead (e.g. `j` → "and" and `J` → "And"). See `match/base.yml`'s
+  single-letter word expansions group and `.claude/CLAUDE.md` for the
+  documented convention.

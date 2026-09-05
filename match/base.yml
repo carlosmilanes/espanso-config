@@ -38,3 +38,150 @@ matches:
           cmd: "echo 'Hello from your shell'"
 
   # And much more! For more information, visit the docs: https://espanso.org/docs/
+
+  # --- Single-letter word expansions ---
+  # Single letter expands to a common short English word.
+  # word: true required so these only fire on whole-word boundaries
+  # (otherwise e.g. "j" would fire inside "eject").
+  # NOTE: propagate_case is NOT used here - with a single-character trigger,
+  # espanso can't tell "Capitalize" from "ALL CAPS" (it needs a 2nd character
+  # to decide), so a typed-uppercase letter would wrongly expand in ALL CAPS
+  # (e.g. "J" -> "AND" instead of "And"). Instead each letter gets an explicit
+  # lowercase and capitalized sibling match. See .claude/CLAUDE.md.
+
+  - trigger: "b"
+    replace: "be"
+    word: true
+
+  - trigger: "B"
+    replace: "Be"
+    word: true
+
+  - trigger: "c"
+    replace: "can"
+    word: true
+
+  - trigger: "C"
+    replace: "Can"
+    word: true
+
+  - trigger: "d"
+    replace: "do"
+    word: true
+
+  - trigger: "D"
+    replace: "Do"
+    word: true
+
+  - trigger: "f"
+    replace: "for"
+    word: true
+
+  - trigger: "F"
+    replace: "For"
+    word: true
+
+  - trigger: "g"
+    replace: "go"
+    word: true
+
+  - trigger: "G"
+    replace: "Go"
+    word: true
+
+  - trigger: "h"
+    replace: "how"
+    word: true
+
+  - trigger: "H"
+    replace: "How"
+    word: true
+
+  # Always capitalized either way - first-person singular is always "I".
+  - trigger: "i"
+    replace: "I"
+    word: true
+
+  - trigger: "I"
+    replace: "I"
+    word: true
+
+  - trigger: "j"
+    replace: "and"
+    word: true
+
+  - trigger: "J"
+    replace: "And"
+    word: true
+
+  - trigger: "l"
+    replace: "let"
+    word: true
+
+  - trigger: "L"
+    replace: "Let"
+    word: true
+
+  - trigger: "m"
+    replace: "me"
+    word: true
+
+  - trigger: "M"
+    replace: "Me"
+    word: true
+
+  - trigger: "n"
+    replace: "now"
+    word: true
+
+  - trigger: "N"
+    replace: "Now"
+    word: true
+
+  - trigger: "o"
+    replace: "of"
+    word: true
+
+  - trigger: "O"
+    replace: "Of"
+    word: true
+
+  - trigger: "r"
+    replace: "are"
+    word: true
+
+  - trigger: "R"
+    replace: "Are"
+    word: true
+
+  - trigger: "s"
+    replace: "is"
+    word: true
+
+  - trigger: "S"
+    replace: "Is"
+    word: true
+
+  - trigger: "t"
+    replace: "to"
+    word: true
+
+  - trigger: "T"
+    replace: "To"
+    word: true
+
+  - trigger: "v"
+    replace: "very"
+    word: true
+
+  - trigger: "V"
+    replace: "Very"
+    word: true
+
+  - trigger: "w"
+    replace: "with"
+    word: true
+
+  - trigger: "W"
+    replace: "With"
+    word: true
