@@ -178,6 +178,14 @@ matches:
     replace: "To"
     word: true
 
+  - trigger: "u"
+    replace: "you"
+    word: true
+
+  - trigger: "U"
+    replace: "You"
+    word: true
+
   - trigger: "v"
     replace: "very"
     word: true
@@ -226,9 +234,86 @@ matches:
     word: true
     propagate_case: true
 
-  # --- Demonstrative contractions ---
+  # --- Letter + "[" contractions ---
+  # Single-letter shorthand (see the single-letter group above) plus "["
+  # to tack on "'s"/"let's". word: true (both sides bounded), matching the
+  # single-letter group's convention, since these are typed as standalone
+  # tokens rather than suffixes glued onto other words.
 
-  - trigger: "xs"
+  - trigger: "l["
+    replace: "let's"
+    word: true
+    propagate_case: true
+
+  - trigger: "x["
     replace: "that's"
     word: true
     propagate_case: true
+
+  # --- Word terminations (suffix shorthand) ---
+  # Punctuation-pair triggers appended to the end of a word in progress,
+  # e.g. typing "runn,," expands to "running". right_word: true (not
+  # word: true) so the match fires as a suffix glued onto whatever was
+  # typed before it, requiring only a boundary AFTER the trigger.
+  # No propagate_case: the trigger is pure punctuation, so there's no
+  # typed-case signal to derive a capitalized/ALL-CAPS form from.
+  #
+  # Plurals: append "s" to the base termination trigger to get its
+  # regular plural (e.g. ",." -> "tion", ",.s" -> "tions"). "ght" has no
+  # plural form of its own (it's not a suffix that pluralizes) and "'s"
+  # is already a possessive, so neither gets an "s" sibling.
+
+  - trigger: ",,"
+    replace: "ing"
+    right_word: true
+
+  - trigger: ",."
+    replace: "tion"
+    right_word: true
+
+  - trigger: ",.."
+    replace: "tional"
+    right_word: true
+
+  - trigger: ",.s"
+    replace: "tions"
+    right_word: true
+
+  - trigger: "//"
+    replace: "ness"
+    right_word: true
+
+  - trigger: "//s"
+    replace: "nesses"
+    right_word: true
+
+  - trigger: "::"
+    replace: "ment"
+    right_word: true
+
+  - trigger: "::s"
+    replace: "ments"
+    right_word: true
+
+  - trigger: "["
+    replace: "'s"
+    right_word: true
+
+  # NOTE: "]" is a real syntax character in code (arrays, regex, markdown
+  # links) - right_word: true fires whenever it's followed by any boundary
+  # character, e.g. "arr[0];" would misfire since ";" counts as one.
+  # Testing as requested; watch for this in code editors/terminals.
+
+  - trigger: "]"
+    replace: "ght"
+    right_word: true
+
+  # --- Punctuation shortcuts ---
+  # NOTE: unlike the group above, ";;" isn't a word suffix - it converts
+  # what you just typed into a question by appending "?". Testing this
+  # trigger (previously used for "ght", now abandoned - see git history
+  # if that's wanted back).
+
+  - trigger: ";;"
+    replace: "?"
+    right_word: true

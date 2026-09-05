@@ -49,4 +49,14 @@ toggle_key: RIGHT_SHIFT
 # at the cost of higher memory usage.
 # max_regex_buffer_size: 30
 
+# --- Word separators
+
+# Default list minus "[" and "]" - brackets being separators caused
+# word:true/right_word matches to fire inside bracketed text, e.g.
+# "arr[i]" -> "arr[I]" (single-letter "i" match) and markdown checkboxes
+# "[x]" -> "[that]" (single-letter "x" match). Also needed for the
+# letter+"[" contraction triggers (l[, x[) in match/base.yml to work,
+# since the shorter single-letter matches were pre-empting them at "[".
+word_separators: [" ", ",", ".", "?", "!", "\r", "\n", "\t", "'", "\"", "\x0c", "(", ")", "{", "}", "<", ">", ":", ";", "\xa0"]
+
 # For a list of all the available options, visit the official docs at: https://espanso.org/docs/
