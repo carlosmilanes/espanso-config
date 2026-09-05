@@ -67,4 +67,10 @@ undo_backspace: false
 # since the shorter single-letter matches were pre-empting them at "[".
 word_separators: [" ", ",", ".", "?", "!", "\r", "\n", "\t", "'", "\"", "\x0c", "(", ")", "{", "}", "<", ">", ":", ";", "\xa0"]
 
+# --- Menu bar icon
+
+# Hide the espanso icon from the macOS menu bar. Toggling on/off is still
+# available via the double-tap toggle_key (RIGHT_SHIFT, above).
+show_icon: false
+
 # For a list of all the available options, visit the official docs at: https://espanso.org/docs/

@@ -316,25 +316,25 @@ matches:
     replace: "ght"
     right_word: true
 
-  # --- Punctuation shortcuts ---
-  # NOTE: unlike the group above, ";;" isn't a word suffix - it converts
-  # what you just typed into a question by appending "?". Testing this
-  # trigger (previously used for "ght", now abandoned - see git history
-  # if that's wanted back).
+  # --- Immediate newline shortcuts ---
+  # Both fire the moment the trigger is typed - no word: / right_word:
+  # option - so they take effect glued directly onto the end of the last
+  # word (e.g. "done;;" or "done;lkj"), no separator needed before or
+  # after. Both output a literal newline, so both need force_mode:
+  # clipboard: a replacement containing "\n" otherwise injects via a
+  # simulated Enter keypress, which submits the message in a chat box
+  # instead of adding a line break; pasting via the clipboard avoids
+  # firing that Enter keydown (scoped per-match). See CLAUDE.md.
 
+  # Blank line (two newlines) after whatever you just typed.
   - trigger: ";;"
-    replace: "?"
-    right_word: true
+    replace: "\n\n"
+    force_mode: clipboard
 
-  # Markdown horizontal rule (three dashes) on its own line, e.g. to divide
-  # sections while drafting a message to an LLM chat UI. force_mode:
-  # clipboard scoped to just this match - a replacement containing "\n"
-  # otherwise injects via a simulated Enter keypress, which submits the
-  # message in a chat box instead of adding a line break; pasting via the
-  # clipboard avoids firing that Enter keydown. See CLAUDE.md.
+  # Markdown horizontal rule on its own line, e.g. to divide sections
+  # while drafting a message to an LLM chat UI.
   - trigger: ";lkj"
     replace: "\n---\n"
-    word: true
     force_mode: clipboard
 
   # --- Question words ---
@@ -383,7 +383,8 @@ matches:
   # per CLAUDE.md. Where a noun has a common plural, or a verb has a common
   # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
   # trigger (falls out alphabetically adjacent to the base, e.g. kw/kwg,
-  # th/ths, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks).
+  # th/ths, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
+  # lv/lvs, difc/difcs).
 
   - trigger: "aa"
     replace: "any"
@@ -407,6 +408,11 @@ matches:
 
   - trigger: "ae"
     replace: "able to"
+    word: true
+    propagate_case: true
+
+  - trigger: "al"
+    replace: "also"
     word: true
     propagate_case: true
 
@@ -470,13 +476,48 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "cms"
+    replace: "comes"
+    word: true
+    propagate_case: true
+
   - trigger: "com"
     replace: "comment"
     word: true
     propagate_case: true
 
+  - trigger: "coms"
+    replace: "comments"
+    word: true
+    propagate_case: true
+
   - trigger: "curr"
     replace: "current"
+    word: true
+    propagate_case: true
+
+  - trigger: "dif"
+    replace: "different"
+    word: true
+    propagate_case: true
+
+  - trigger: "difc"
+    replace: "difference"
+    word: true
+    propagate_case: true
+
+  - trigger: "difcs"
+    replace: "differences"
+    word: true
+    propagate_case: true
+
+  - trigger: "dl"
+    replace: "delete"
+    word: true
+    propagate_case: true
+
+  - trigger: "dls"
+    replace: "deletes"
     word: true
     propagate_case: true
 
@@ -500,6 +541,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "ex"
+    replace: "example"
+    word: true
+    propagate_case: true
+
+  - trigger: "exs"
+    replace: "examples"
+    word: true
+    propagate_case: true
+
   - trigger: "gd"
     replace: "good"
     word: true
@@ -510,8 +561,18 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "gvs"
+    replace: "gives"
+    word: true
+    propagate_case: true
+
   - trigger: "hp"
     replace: "help"
+    word: true
+    propagate_case: true
+
+  - trigger: "hps"
+    replace: "helps"
     word: true
     propagate_case: true
 
@@ -535,8 +596,18 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "js"
+    replace: "just"
+    word: true
+    propagate_case: true
+
   - trigger: "kk"
     replace: "week"
+    word: true
+    propagate_case: true
+
+  - trigger: "kks"
+    replace: "weeks"
     word: true
     propagate_case: true
 
@@ -547,6 +618,11 @@ matches:
 
   - trigger: "kwg"
     replace: "knowledge"
+    word: true
+    propagate_case: true
+
+  - trigger: "kws"
+    replace: "knows"
     word: true
     propagate_case: true
 
@@ -565,6 +641,26 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "lo"
+    replace: "look"
+    word: true
+    propagate_case: true
+
+  - trigger: "los"
+    replace: "looks"
+    word: true
+    propagate_case: true
+
+  - trigger: "lv"
+    replace: "leave"
+    word: true
+    propagate_case: true
+
+  - trigger: "lvs"
+    replace: "leaves"
+    word: true
+    propagate_case: true
+
   - trigger: "mb"
     replace: "maybe"
     word: true
@@ -575,6 +671,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "mks"
+    replace: "makes"
+    word: true
+    propagate_case: true
+
   - trigger: "mo"
     replace: "more"
     word: true
@@ -582,6 +683,11 @@ matches:
 
   - trigger: "mth"
     replace: "month"
+    word: true
+    propagate_case: true
+
+  - trigger: "mths"
+    replace: "months"
     word: true
     propagate_case: true
 
@@ -630,8 +736,28 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "rm"
+    replace: "remove"
+    word: true
+    propagate_case: true
+
+  - trigger: "rms"
+    replace: "removes"
+    word: true
+    propagate_case: true
+
+  - trigger: "sa"
+    replace: "same"
+    word: true
+    propagate_case: true
+
   - trigger: "sb"
     replace: "somebody"
+    word: true
+    propagate_case: true
+
+  - trigger: "sm"
+    replace: "some"
     word: true
     propagate_case: true
 
@@ -690,6 +816,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "tks"
+    replace: "thinks"
+    word: true
+    propagate_case: true
+
   - trigger: "tm"
     replace: "time"
     word: true
@@ -702,6 +833,23 @@ matches:
 
   - trigger: "tn"
     replace: "then"
+    word: true
+    propagate_case: true
+
+  # "tr" -> "there"; + "r" ("are", cf. single-letter "r") -> "there are";
+  # + "s" ("is", cf. single-letter "s") -> "there is".
+  - trigger: "tr"
+    replace: "there"
+    word: true
+    propagate_case: true
+
+  - trigger: "trr"
+    replace: "there are"
+    word: true
+    propagate_case: true
+
+  - trigger: "trs"
+    replace: "there is"
     word: true
     propagate_case: true
 
@@ -731,6 +879,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "wks"
+    replace: "works"
+    word: true
+    propagate_case: true
+
   - trigger: "wo"
     replace: "without"
     word: true
@@ -741,6 +894,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "wts"
+    replace: "wants"
+    word: true
+    propagate_case: true
+
   - trigger: "wth"
     replace: "whether"
     word: true
@@ -748,6 +906,11 @@ matches:
 
   - trigger: "yr"
     replace: "year"
+    word: true
+    propagate_case: true
+
+  - trigger: "yrs"
+    replace: "years"
     word: true
     propagate_case: true
 
@@ -962,4 +1125,102 @@ matches:
 
   - trigger: ";shift"
     replace: "⇧"
+    word: true
+
+  # --- Emoji shortcuts ---
+  # ";" + a short mnemonic expands to an emoji. word: true (matching the
+  # keyboard-symbol group above) so they fire when the trigger is
+  # space/punctuation-separated, e.g. "nice work ;th". No propagate_case -
+  # fixed glyphs.
+  #
+  # ";h1".."h6" and ";s1".."s6" are graded scales: happiness and sadness
+  # from mild (1) to most intense (6). ";h" on its own is the heart.
+
+  - trigger: ";d"
+    replace: "👇"
+    word: true
+
+  - trigger: ";h"
+    replace: "❤️"
+    word: true
+
+  # Happiness scale, mild -> intense.
+  - trigger: ";h1"
+    replace: "🙂"
+    word: true
+
+  - trigger: ";h2"
+    replace: "😊"
+    word: true
+
+  - trigger: ";h3"
+    replace: "😄"
+    word: true
+
+  - trigger: ";h4"
+    replace: "😁"
+    word: true
+
+  - trigger: ";h5"
+    replace: "😂"
+    word: true
+
+  - trigger: ";h6"
+    replace: "🤣"
+    word: true
+
+  # Bittersweet / happy-through-tears.
+  - trigger: ";hs"
+    replace: "🥲"
+    word: true
+
+  # Blowing a kiss.
+  - trigger: ";k"
+    replace: "😘"
+    word: true
+
+  - trigger: ";l"
+    replace: "👈"
+    word: true
+
+  # Pleading.
+  - trigger: ";ps"
+    replace: "🥺"
+    word: true
+
+  - trigger: ";r"
+    replace: "👉"
+    word: true
+
+  # Sadness scale, mild -> intense.
+  - trigger: ";s1"
+    replace: "🙁"
+    word: true
+
+  - trigger: ";s2"
+    replace: "😕"
+    word: true
+
+  - trigger: ";s3"
+    replace: "😔"
+    word: true
+
+  - trigger: ";s4"
+    replace: "😢"
+    word: true
+
+  - trigger: ";s5"
+    replace: "😫"
+    word: true
+
+  - trigger: ";s6"
+    replace: "😭"
+    word: true
+
+  - trigger: ";th"
+    replace: "👍"
+    word: true
+
+  - trigger: ";u"
+    replace: "☝️"
     word: true
