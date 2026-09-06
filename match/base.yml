@@ -244,8 +244,8 @@ matches:
 
   # --- Shorthand + "[" contractions ---
   # A word's shorthand trigger plus "[" to tack on "'s"/"let's" - the base is
-  # usually a single-letter trigger (see that group above), but "ww[" builds
-  # on the two-letter "ww" question-word trigger ("what"). word: true (both
+  # usually a single-letter trigger (see that group above), but "wa[" builds
+  # on the two-letter "wa" question-word trigger ("what"). word: true (both
   # sides bounded), matching the single-letter group's convention, since
   # these are typed as standalone tokens rather than suffixes glued onto
   # other words.
@@ -255,7 +255,7 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "ww["
+  - trigger: "wa["
     replace: "what's"
     word: true
     propagate_case: true
@@ -358,6 +358,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "wa"
+    replace: "what"
+    word: true
+    propagate_case: true
+
   - trigger: "wc"
     replace: "which"
     word: true
@@ -375,11 +380,6 @@ matches:
 
   - trigger: "wr"
     replace: "where"
-    word: true
-    propagate_case: true
-
-  - trigger: "ww"
-    replace: "what"
     word: true
     propagate_case: true
 
@@ -448,6 +448,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "bc"
+    replace: "because"
+    word: true
+    propagate_case: true
+
   - trigger: "bf"
     replace: "before"
     word: true
@@ -465,6 +470,16 @@ matches:
 
   - trigger: "bn"
     replace: "been"
+    word: true
+    propagate_case: true
+
+  - trigger: "br"
+    replace: "better"
+    word: true
+    propagate_case: true
+
+  - trigger: "bt"
+    replace: "best"
     word: true
     propagate_case: true
 
@@ -956,12 +971,6 @@ matches:
     word: true
     propagate_case: true
 
-  # No "was" plural sibling: that trigger would collide with the word "was".
-  - trigger: "wa"
-    replace: "way"
-    word: true
-    propagate_case: true
-
   - trigger: "wk"
     replace: "work"
     word: true
@@ -992,6 +1001,18 @@ matches:
     word: true
     propagate_case: true
 
+  # "way" moved here from "wa" so "wa" could take "what" in the Question
+  # words group.
+  - trigger: "ww"
+    replace: "way"
+    word: true
+    propagate_case: true
+
+  - trigger: "wws"
+    replace: "ways"
+    word: true
+    propagate_case: true
+
   - trigger: "yr"
     replace: "year"
     word: true
@@ -999,6 +1020,11 @@ matches:
 
   - trigger: "yrs"
     replace: "years"
+    word: true
+    propagate_case: true
+
+  - trigger: "ys"
+    replace: "yes"
     word: true
     propagate_case: true
 
@@ -1193,26 +1219,26 @@ matches:
 
   # --- Reflexive pronouns ---
   # -self / -selves forms. Trigger is loosely the pronoun's shorthand plus
-  # "s" (singular, -self) or "ss" (plural, -selves). "himself"/"herself"/
+  # "f" (singular, -self) or "vs" (plural, -selves). "himself"/"herself"/
   # "itself"/"yourselves" are omitted for now - add as needed. word: true to
   # avoid mid-word firing; 2+ char triggers so propagate_case handles case.
 
-  - trigger: "ms"
+  - trigger: "mf"
     replace: "myself"
     word: true
     propagate_case: true
 
-  - trigger: "oss"
+  - trigger: "ovs"
     replace: "ourselves"
     word: true
     propagate_case: true
 
-  - trigger: "tmss"
+  - trigger: "thvs"
     replace: "themselves"
     word: true
     propagate_case: true
 
-  - trigger: "ys"
+  - trigger: "yf"
     replace: "yourself"
     word: true
     propagate_case: true
