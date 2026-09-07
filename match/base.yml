@@ -244,8 +244,8 @@ matches:
 
   # --- Shorthand + "[" contractions ---
   # A word's shorthand trigger plus "[" to tack on "'s"/"let's" - the base is
-  # usually a single-letter trigger (see that group above), but "wa[" builds
-  # on the two-letter "wa" question-word trigger ("what"). word: true (both
+  # usually a single-letter trigger (see that group above), but "wh[" builds
+  # on the two-letter "wh" question-word trigger ("what"). word: true (both
   # sides bounded), matching the single-letter group's convention, since
   # these are typed as standalone tokens rather than suffixes glued onto
   # other words.
@@ -255,7 +255,7 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "wa["
+  - trigger: "wh["
     replace: "what's"
     word: true
     propagate_case: true
@@ -358,18 +358,14 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "wa"
-    replace: "what"
-    word: true
-    propagate_case: true
-
   - trigger: "wc"
     replace: "which"
     word: true
     propagate_case: true
 
+  # "wh" -> "what" (previously "who", now dropped); "wh[" tacks on the "'s".
   - trigger: "wh"
-    replace: "who"
+    replace: "what"
     word: true
     propagate_case: true
 
@@ -724,6 +720,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "kb"
+    replace: "keyboard"
+    word: true
+    propagate_case: true
+
+  - trigger: "kbs"
+    replace: "keyboards"
+    word: true
+    propagate_case: true
+
   - trigger: "kk"
     replace: "week"
     word: true
@@ -960,6 +966,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "shc"
+    replace: "shortcut"
+    word: true
+    propagate_case: true
+
+  - trigger: "shcs"
+    replace: "shortcuts"
+    word: true
+    propagate_case: true
+
   - trigger: "sm"
     replace: "some"
     word: true
@@ -1186,8 +1202,8 @@ matches:
     word: true
     propagate_case: true
 
-  # "way" moved here from "wa" so "wa" could take "what" in the Question
-  # words group.
+  # "way" is on "ww": "wa" was removed, and "what" now lives on "wh" in the
+  # Question words group.
   - trigger: "ww"
     replace: "way"
     word: true
