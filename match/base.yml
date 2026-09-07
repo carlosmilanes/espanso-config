@@ -423,8 +423,23 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "ag"
+    replace: "again"
+    word: true
+    propagate_case: true
+
+  - trigger: "ah"
+    replace: "ahead"
+    word: true
+    propagate_case: true
+
   - trigger: "al"
     replace: "also"
+    word: true
+    propagate_case: true
+
+  - trigger: "alr"
+    replace: "already"
     word: true
     propagate_case: true
 
@@ -440,6 +455,11 @@ matches:
 
   - trigger: "atho"
     replace: "although"
+    word: true
+    propagate_case: true
+
+  - trigger: "av"
+    replace: "above"
     word: true
     propagate_case: true
 
@@ -465,6 +485,11 @@ matches:
 
   - trigger: "bgs"
     replace: "begins"
+    word: true
+    propagate_case: true
+
+  - trigger: "bl"
+    replace: "below"
     word: true
     propagate_case: true
 
@@ -558,6 +583,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "ee"
+    replace: "them"
+    word: true
+    propagate_case: true
+
   - trigger: "efft"
     replace: "efficient"
     word: true
@@ -565,6 +595,21 @@ matches:
 
   - trigger: "effv"
     replace: "effective"
+    word: true
+    propagate_case: true
+
+  - trigger: "em"
+    replace: "email"
+    word: true
+    propagate_case: true
+
+  - trigger: "ems"
+    replace: "emails"
+    word: true
+    propagate_case: true
+
+  - trigger: "en"
+    replace: "even"
     word: true
     propagate_case: true
 
@@ -595,6 +640,11 @@ matches:
 
   - trigger: "exs"
     replace: "examples"
+    word: true
+    propagate_case: true
+
+  - trigger: "fol"
+    replace: "following"
     word: true
     propagate_case: true
 
@@ -753,6 +803,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "mt"
+    replace: "meantime"
+    word: true
+    propagate_case: true
+
   - trigger: "mth"
     replace: "month"
     word: true
@@ -803,6 +858,21 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "oy"
+    replace: "only"
+    word: true
+    propagate_case: true
+
+  - trigger: "perm"
+    replace: "permission"
+    word: true
+    propagate_case: true
+
+  - trigger: "perms"
+    replace: "permissions"
+    word: true
+    propagate_case: true
+
   - trigger: "ps"
     replace: "please"
     word: true
@@ -828,6 +898,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "rq"
+    replace: "request"
+    word: true
+    propagate_case: true
+
+  - trigger: "rqs"
+    replace: "requests"
+    word: true
+    propagate_case: true
+
   - trigger: "sa"
     replace: "same"
     word: true
@@ -838,8 +918,18 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "sc"
+    replace: "since"
+    word: true
+    propagate_case: true
+
   - trigger: "sm"
     replace: "some"
+    word: true
+    propagate_case: true
+
+  - trigger: "sr"
+    replace: "sure"
     word: true
     propagate_case: true
 
@@ -888,13 +978,32 @@ matches:
     word: true
     propagate_case: true
 
+  # "thg" -> "through" (was "thr", then briefly "thru"); "thr" now holds
+  # "their".
+  - trigger: "thg"
+    replace: "through"
+    word: true
+    propagate_case: true
+
+  # "thk"/"thks" -> think/thinks. "think" was moved off "tk" (now "take");
+  # "thk" keeps it in the "th"-cluster with the other "thing"/"though" words.
+  - trigger: "thk"
+    replace: "think"
+    word: true
+    propagate_case: true
+
+  - trigger: "thks"
+    replace: "thinks"
+    word: true
+    propagate_case: true
+
   - trigger: "tho"
     replace: "though"
     word: true
     propagate_case: true
 
   - trigger: "thr"
-    replace: "through"
+    replace: "their"
     word: true
     propagate_case: true
 
@@ -903,13 +1012,14 @@ matches:
     word: true
     propagate_case: true
 
+  # "tk"/"tks" -> take/takes (was think/thinks; "think" is now "thk").
   - trigger: "tk"
-    replace: "think"
+    replace: "take"
     word: true
     propagate_case: true
 
   - trigger: "tks"
-    replace: "thinks"
+    replace: "takes"
     word: true
     propagate_case: true
 
@@ -945,8 +1055,30 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "tt"
+    replace: "team"
+    word: true
+    propagate_case: true
+
+  - trigger: "tts"
+    replace: "teams"
+    word: true
+    propagate_case: true
+
   - trigger: "tw"
     replace: "tomorrow"
+    word: true
+    propagate_case: true
+
+  # "tx" -> "thanks", "ty" -> "thank you". "tx" also reads as
+  # transaction/Texas elsewhere - word: true keeps it to standalone tokens.
+  - trigger: "tx"
+    replace: "thanks"
+    word: true
+    propagate_case: true
+
+  - trigger: "ty"
+    replace: "thank you"
     word: true
     propagate_case: true
 
@@ -958,6 +1090,22 @@ matches:
 
   - trigger: "ul"
     replace: "until"
+    word: true
+    propagate_case: true
+
+  - trigger: "un"
+    replace: "under"
+    word: true
+    propagate_case: true
+
+  # "und"/"unds" -> understand/understands (suggested trigger: "un" + "d").
+  - trigger: "und"
+    replace: "understand"
+    word: true
+    propagate_case: true
+
+  - trigger: "unds"
+    replace: "understands"
     word: true
     propagate_case: true
 
@@ -1086,6 +1234,18 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "mg"
+    replace: "might"
+    word: true
+    propagate_case: true
+
+  # "mightn't" is rare, but kept for consistency with the group's
+  # base + "n" negative-contraction pattern.
+  - trigger: "mgn"
+    replace: "mightn't"
+    word: true
+    propagate_case: true
+
   - trigger: "mu"
     replace: "must"
     word: true
@@ -1135,7 +1295,9 @@ matches:
   # --- Contractions (pronoun + verb) ---
   # Pronoun/word shorthand plus an appended letter for the contracted verb:
   # "d"->'d, "ll"->'ll, "r"/"rr"->'re, "v"->'ve, tacked onto "i" (I),
-  # "u"/"ur" (you), "w" (we), or "yy" (they).
+  # "u"/"ur" (you), "we", or "yy" (they). The "we" forms spell out "we"
+  # ("wed", "wev"); "wll"/"wrr" stay terse because "well" would collide
+  # with the ordinary word.
   # "id"/"ill"/"im"/"iv" always output a capital "I" regardless of typed
   # case - same fixed-capitalization exception as "i"/"I" in the
   # single-letter group (see Capitalization in CLAUDE.md) - so no
@@ -1177,8 +1339,13 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "wd"
+  - trigger: "wed"
     replace: "we'd"
+    word: true
+    propagate_case: true
+
+  - trigger: "wev"
+    replace: "we've"
     word: true
     propagate_case: true
 
@@ -1189,11 +1356,6 @@ matches:
 
   - trigger: "wrr"
     replace: "we're"
-    word: true
-    propagate_case: true
-
-  - trigger: "wv"
-    replace: "we've"
     word: true
     propagate_case: true
 
