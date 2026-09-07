@@ -1,0 +1,69 @@
+# espanso match file — work-only shorthands
+
+# Snippets scoped to Carlos's work vocabulary, kept out of base.yml so
+# they're easy to disable in bulk (rename this file), exclude when
+# sharing the config, or later restrict to specific apps via
+# filter_title / filter_class on the matches or an app-specific config
+# in config/.
+#
+# Espanso auto-loads and merges every .yml under match/, so as-is these
+# are active globally. Same conventions as base.yml: word: true on every
+# trigger (all short, high mid-word-collision risk), propagate_case + a
+# lowercase base form for flexible capitalization on 2+ char triggers,
+# groups with `# --- Header ---` comments, entries ordered alphabetically
+# by trigger, blank line between every entry.
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+  # --- Named entities (apps & teams) ---
+  # Work-specific proper nouns.
+
+  # Always the product name "Slack", never lowercase - fixed
+  # capitalization regardless of how typed (cf. "i"/"I" in base.yml), so
+  # no propagate_case.
+  - trigger: "sk"
+    replace: "Slack"
+    word: true
+
+  # A specific internal team. propagate_case gives "Trtt" -> "Training
+  # team"; change to a fixed replace: "Training Team" if that's the
+  # canonical spelling.
+  - trigger: "trtt"
+    replace: "training team"
+    word: true
+    propagate_case: true
+
+  # --- Generic work terms ---
+  # Common nouns/verbs. propagate_case + lowercase base. Plural /
+  # 3rd-person "s" siblings per the base.yml conventions.
+
+  - trigger: "ft"
+    replace: "filter"
+    word: true
+    propagate_case: true
+
+  - trigger: "fts"
+    replace: "filters"
+    word: true
+    propagate_case: true
+
+  - trigger: "pl"
+    replace: "payload"
+    word: true
+    propagate_case: true
+
+  - trigger: "pls"
+    replace: "payloads"
+    word: true
+    propagate_case: true
+
+  - trigger: "wf"
+    replace: "workflow"
+    word: true
+    propagate_case: true
+
+  - trigger: "wfs"
+    replace: "workflows"
+    word: true
+    propagate_case: true

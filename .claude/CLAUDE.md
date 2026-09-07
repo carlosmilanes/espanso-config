@@ -5,9 +5,15 @@ Follow these rules when adding or editing matches.
 
 ## File organization
 
-- For now, all matches live in a single file: [match/base.yml](../match/base.yml).
-  Don't split into multiple match files unless asked.
-- Within that file, matches are organized into **groups by pattern
+- Matches are split across two files, both auto-loaded and merged by
+  espanso:
+  - [match/base.yml](../match/base.yml) — the personal set (the default;
+    new matches go here unless they're work-specific).
+  - [match/work.yml](../match/work.yml) — work-only vocabulary, kept
+    separate so it can be disabled in bulk or excluded when sharing the
+    config. Put a new match here only when it's work-specific.
+  Don't create further match files unless asked.
+- Within each file, matches are organized into **groups by pattern
   similarity** — e.g. "single common English words expanded from a single
   letter" is one group. Add a `# --- Group Name ---` comment header above each
   group.

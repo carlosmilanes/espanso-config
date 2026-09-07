@@ -69,8 +69,7 @@ word_separators: [" ", ",", ".", "?", "!", "\r", "\n", "\t", "'", "\"", "\x0c", 
 
 # --- Menu bar icon
 
-# Hide the espanso icon from the macOS menu bar. Toggling on/off is still
-# available via the double-tap toggle_key (RIGHT_SHIFT, above).
-show_icon: false
+# Show the espanso icon in the macOS menu bar.
+show_icon: true
 
 # For a list of all the available options, visit the official docs at: https://espanso.org/docs/
