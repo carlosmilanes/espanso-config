@@ -948,9 +948,6 @@ matches:
     word: true
     propagate_case: true
 
-  # Demonstratives moved off x/z (collided with "X" the platform and
-  # "Gen Z"): th/ths -> that/those, ts/tss -> this/these. "thing" is now
-  # "thg".
   - trigger: "th"
     replace: "that"
     word: true
@@ -966,7 +963,6 @@ matches:
     word: true
     propagate_case: true
 
-  # "thg" -> "thing" (vacated "th", now "that"); "through" moved to "thh".
   - trigger: "thg"
     replace: "thing"
     word: true
@@ -977,8 +973,6 @@ matches:
     word: true
     propagate_case: true
 
-  # "thh" -> "through" (was "thg", now "thing"; earlier "thr"/"thru" -
-  # "thr" now holds "their").
   - trigger: "thh"
     replace: "through"
     word: true
@@ -1006,7 +1000,6 @@ matches:
     word: true
     propagate_case: true
 
-  # "ths" -> "those" (was "things", now on "thgs").
   - trigger: "ths"
     replace: "those"
     word: true
@@ -1055,7 +1048,6 @@ matches:
     word: true
     propagate_case: true
 
-  # "ts"/"tss" -> this/these (moved off z/zz; see the note on "th").
   - trigger: "ts"
     replace: "this"
     word: true
