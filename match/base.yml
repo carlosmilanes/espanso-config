@@ -953,6 +953,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "th's"
+    replace: "that's"
+    word: true
+    propagate_case: true
+
   - trigger: "thd"
     replace: "thread"
     word: true
