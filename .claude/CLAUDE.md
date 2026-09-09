@@ -93,7 +93,7 @@ These are high risk of firing mid-word (typing "eject" contains "j"), so:
   `force_mode: clipboard` to that match. This overrides the injection
   backend for just that one match (pasting the text instead of simulating
   keystrokes), leaving every other match on the default backend. See the
-  `;lkj` match in `match/base.yml` for an example.
+  `lll` match in `match/base.yml` for an example.
 
 ## General
 

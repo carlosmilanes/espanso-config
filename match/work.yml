@@ -38,6 +38,16 @@ matches:
   # Common nouns/verbs. propagate_case + lowercase base. Plural /
   # 3rd-person "s" siblings per the base.yml conventions.
 
+  - trigger: "clt"
+    replace: "client"
+    word: true
+    propagate_case: true
+
+  - trigger: "clts"
+    replace: "clients"
+    word: true
+    propagate_case: true
+
   - trigger: "ft"
     replace: "filter"
     word: true
@@ -45,6 +55,26 @@ matches:
 
   - trigger: "fts"
     replace: "filters"
+    word: true
+    propagate_case: true
+
+  - trigger: "gl"
+    replace: "guideline"
+    word: true
+    propagate_case: true
+
+  - trigger: "gls"
+    replace: "guidelines"
+    word: true
+    propagate_case: true
+
+  - trigger: "pf"
+    replace: "platform"
+    word: true
+    propagate_case: true
+
+  - trigger: "pfs"
+    replace: "platforms"
     word: true
     propagate_case: true
 

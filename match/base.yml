@@ -170,14 +170,6 @@ matches:
     replace: "Are"
     word: true
 
-  - trigger: "s"
-    replace: "is"
-    word: true
-
-  - trigger: "S"
-    replace: "Is"
-    word: true
-
   - trigger: "t"
     replace: "to"
     word: true
@@ -242,29 +234,6 @@ matches:
     word: true
     propagate_case: true
 
-  # --- Shorthand + "[" contractions ---
-  # A word's shorthand trigger plus "[" to tack on "'s"/"let's" - the base is
-  # usually a single-letter trigger (see that group above), but "wh[" builds
-  # on the two-letter "wh" question-word trigger ("what"). word: true (both
-  # sides bounded), matching the single-letter group's convention, since
-  # these are typed as standalone tokens rather than suffixes glued onto
-  # other words.
-
-  - trigger: "l["
-    replace: "let's"
-    word: true
-    propagate_case: true
-
-  - trigger: "wh["
-    replace: "what's"
-    word: true
-    propagate_case: true
-
-  - trigger: "x["
-    replace: "that's"
-    word: true
-    propagate_case: true
-
   # --- Word terminations (suffix shorthand) ---
   # Punctuation-pair triggers appended to the end of a word in progress,
   # e.g. typing "runn,," expands to "running". right_word: true (not
@@ -274,9 +243,7 @@ matches:
   # typed-case signal to derive a capitalized/ALL-CAPS form from.
   #
   # Plurals: append "s" to the base termination trigger to get its
-  # regular plural (e.g. ",." -> "tion", ",.s" -> "tions"). "ght" has no
-  # plural form of its own (it's not a suffix that pluralizes) and "'s"
-  # is already a possessive, so neither gets an "s" sibling.
+  # regular plural (e.g. ",." -> "tion", ",.s" -> "tions").
 
   - trigger: ",,"
     replace: "ing"
@@ -310,23 +277,10 @@ matches:
     replace: "ments"
     right_word: true
 
-  - trigger: "["
-    replace: "'s"
-    right_word: true
-
-  # NOTE: "]" is a real syntax character in code (arrays, regex, markdown
-  # links) - right_word: true fires whenever it's followed by any boundary
-  # character, e.g. "arr[0];" would misfire since ";" counts as one.
-  # Testing as requested; watch for this in code editors/terminals.
-
-  - trigger: "]"
-    replace: "ght"
-    right_word: true
-
   # --- Immediate newline shortcuts ---
   # Both fire the moment the trigger is typed - no word: / right_word:
   # option - so they take effect glued directly onto the end of the last
-  # word (e.g. "done;;" or "done;lkj"), no separator needed before or
+  # word (e.g. "done;;" or "donelll"), no separator needed before or
   # after. Both output a literal newline, so both need force_mode:
   # clipboard: a replacement containing "\n" otherwise injects via a
   # simulated Enter keypress, which submits the message in a chat box
@@ -340,7 +294,7 @@ matches:
 
   # Markdown horizontal rule on its own line, e.g. to divide sections
   # while drafting a message to an LLM chat UI.
-  - trigger: ";lkj"
+  - trigger: "lll"
     replace: "\n---\n"
     force_mode: clipboard
 
@@ -390,7 +344,7 @@ matches:
   # triggers, so propagate_case + lowercase base handles capitalization
   # per CLAUDE.md. Where a noun has a common plural, or a verb has a common
   # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
-  # trigger (falls out alphabetically adjacent to the base, e.g. kw/kwg,
+  # trigger (falls out alphabetically adjacent to the base, e.g. kw/kws,
   # th/ths, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
   # lv/lvs, difc/difcs).
 
@@ -416,6 +370,11 @@ matches:
 
   - trigger: "ae"
     replace: "able to"
+    word: true
+    propagate_case: true
+
+  - trigger: "af"
+    replace: "after"
     word: true
     propagate_case: true
 
@@ -446,7 +405,7 @@ matches:
     propagate_case: true
 
   - trigger: "ar"
-    replace: "after"
+    replace: "around"
     word: true
     propagate_case: true
 
@@ -487,6 +446,11 @@ matches:
 
   - trigger: "bgs"
     replace: "begins"
+    word: true
+    propagate_case: true
+
+  - trigger: "bh"
+    replace: "behind"
     word: true
     propagate_case: true
 
@@ -720,16 +684,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "kb"
-    replace: "keyboard"
-    word: true
-    propagate_case: true
-
-  - trigger: "kbs"
-    replace: "keyboards"
-    word: true
-    propagate_case: true
-
   - trigger: "kk"
     replace: "week"
     word: true
@@ -752,11 +706,6 @@ matches:
 
   - trigger: "kw"
     replace: "know"
-    word: true
-    propagate_case: true
-
-  - trigger: "kwg"
-    replace: "knowledge"
     word: true
     propagate_case: true
 
@@ -825,6 +774,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "mss"
+    replace: "message"
+    word: true
+    propagate_case: true
+
+  - trigger: "msss"
+    replace: "messages"
+    word: true
+    propagate_case: true
+
   - trigger: "mt"
     replace: "meantime"
     word: true
@@ -865,7 +824,7 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "noth"
+  - trigger: "nth"
     replace: "nothing"
     word: true
     propagate_case: true
@@ -882,6 +841,11 @@ matches:
 
   - trigger: "oo"
     replace: "other"
+    word: true
+    propagate_case: true
+
+  - trigger: "oos"
+    replace: "others"
     word: true
     propagate_case: true
 
@@ -1092,7 +1056,7 @@ matches:
     propagate_case: true
 
   # "tr" -> "there"; + "r" ("are", cf. single-letter "r") -> "there are";
-  # + "s" ("is", cf. single-letter "s") -> "there is".
+  # + "s" -> "there is".
   - trigger: "tr"
     replace: "there"
     word: true
@@ -1159,6 +1123,16 @@ matches:
 
   - trigger: "unds"
     replace: "understands"
+    word: true
+    propagate_case: true
+
+  - trigger: "upd"
+    replace: "update"
+    word: true
+    propagate_case: true
+
+  - trigger: "upds"
+    replace: "updates"
     word: true
     propagate_case: true
 
@@ -1329,7 +1303,7 @@ matches:
     word: true
     propagate_case: true
 
-  # "s" (is, single-letter group) + "n" -> "isn't", same pattern.
+  # "sn" -> "isn't", following this group's base + "n" negative pattern.
   - trigger: "sn"
     replace: "isn't"
     word: true
