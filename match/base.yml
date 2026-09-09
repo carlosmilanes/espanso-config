@@ -494,18 +494,18 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "cms"
-    replace: "comes"
-    word: true
-    propagate_case: true
-
-  - trigger: "com"
+  - trigger: "cmm"
     replace: "comment"
     word: true
     propagate_case: true
 
-  - trigger: "coms"
+  - trigger: "cmms"
     replace: "comments"
+    word: true
+    propagate_case: true
+
+  - trigger: "cms"
+    replace: "comes"
     word: true
     propagate_case: true
 
