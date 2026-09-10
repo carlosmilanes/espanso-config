@@ -28,6 +28,17 @@ toggle_key: RIGHT_SHIFT
 # but you may want to try the "Clipboard" or "Inject" backend in case of issues.
 # backend: Clipboard
 
+# --- Clipboard paste timing
+
+# The clipboard backend pastes by synthesizing CMD+V. With the stock
+# timing, the "v" keydown can reach the target app before CMD registers as
+# held, so a bare "v" is typed instead of pasting (intermittent; hits the
+# force_mode: clipboard matches ";;" and "lll"). Widen the gap between the
+# synthetic modifier and "v", and give the clipboard write more time to
+# land before the paste fires.
+paste_shortcut_event_delay: 30
+pre_paste_delay: 400
+
 # --- Auto-restart
 
 # Enable/disable the config auto-reload after a file change is detected.
