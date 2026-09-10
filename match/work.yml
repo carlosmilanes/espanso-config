@@ -48,6 +48,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "feat"
+    replace: "feature"
+    word: true
+    propagate_case: true
+
+  - trigger: "feats"
+    replace: "features"
+    word: true
+    propagate_case: true
+
   - trigger: "ft"
     replace: "filter"
     word: true
@@ -85,6 +95,16 @@ matches:
 
   - trigger: "pls"
     replace: "payloads"
+    word: true
+    propagate_case: true
+
+  - trigger: "ref"
+    replace: "reference"
+    word: true
+    propagate_case: true
+
+  - trigger: "refs"
+    replace: "references"
     word: true
     propagate_case: true
 

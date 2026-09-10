@@ -285,7 +285,7 @@ matches:
     word: true
     propagate_case: true
 
-  # "wh" -> "what" (previously "who", now dropped); "wh[" tacks on the "'s".
+  # "wh" -> "what"; "whz" adds the "'s" ("what's"), see that group below.
   - trigger: "wh"
     replace: "what"
     word: true
@@ -422,6 +422,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "bk"
+    replace: "back"
+    word: true
+    propagate_case: true
+
   - trigger: "bl"
     replace: "below"
     word: true
@@ -429,6 +434,11 @@ matches:
 
   - trigger: "bn"
     replace: "been"
+    word: true
+    propagate_case: true
+
+  - trigger: "bo"
+    replace: "both"
     word: true
     propagate_case: true
 
@@ -492,11 +502,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "dif"
-    replace: "different"
-    word: true
-    propagate_case: true
-
   - trigger: "difc"
     replace: "difference"
     word: true
@@ -504,6 +509,11 @@ matches:
 
   - trigger: "difcs"
     replace: "differences"
+    word: true
+    propagate_case: true
+
+  - trigger: "diff"
+    replace: "different"
     word: true
     propagate_case: true
 
@@ -539,11 +549,6 @@ matches:
 
   - trigger: "ems"
     replace: "emails"
-    word: true
-    propagate_case: true
-
-  - trigger: "en"
-    replace: "even"
     word: true
     propagate_case: true
 
@@ -612,6 +617,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "hevr"
+    replace: "however"
+    word: true
+    propagate_case: true
+
   - trigger: "hp"
     replace: "help"
     word: true
@@ -662,6 +672,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "kl"
+    replace: "knowledge"
+    word: true
+    propagate_case: true
+
   - trigger: "kp"
     replace: "keep"
     word: true
@@ -697,16 +712,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "lo"
-    replace: "look"
-    word: true
-    propagate_case: true
-
-  - trigger: "los"
-    replace: "looks"
-    word: true
-    propagate_case: true
-
   - trigger: "lv"
     replace: "leave"
     word: true
@@ -729,6 +734,11 @@ matches:
 
   - trigger: "mks"
     replace: "makes"
+    word: true
+    propagate_case: true
+
+  - trigger: "mn"
+    replace: "many"
     word: true
     propagate_case: true
 
@@ -1021,6 +1031,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "tmrr"
+    replace: "tomorrow"
+    word: true
+    propagate_case: true
+
   - trigger: "tms"
     replace: "times"
     word: true
@@ -1065,11 +1080,6 @@ matches:
 
   - trigger: "tts"
     replace: "teams"
-    word: true
-    propagate_case: true
-
-  - trigger: "tw"
-    replace: "tomorrow"
     word: true
     propagate_case: true
 
@@ -1389,6 +1399,64 @@ matches:
 
   - trigger: "yyv"
     replace: "they've"
+    word: true
+    propagate_case: true
+
+  # --- "'s" contractions (trailing "z") ---
+  # base shorthand + "z" -> that word + "'s" (e.g. "tr" -> "there", "trz"
+  # -> "there's"). A literal "'s" can't go in the trigger: "'" is a
+  # word_separator, so espanso flushes the match buffer at it before the
+  # trigger completes. he/she/it/who have no base shorthand of their own,
+  # so "hz"/"shz"/"itz"/"whoz" are mnemonic stems. word: true throughout;
+  # no English word has these letter runs anyway.
+
+  - trigger: "hrz"
+    replace: "here's"
+    word: true
+    propagate_case: true
+
+  - trigger: "hz"
+    replace: "he's"
+    word: true
+    propagate_case: true
+
+  - trigger: "itz"
+    replace: "it's"
+    word: true
+    propagate_case: true
+
+  - trigger: "lz"
+    replace: "let's"
+    word: true
+    propagate_case: true
+
+  - trigger: "shz"
+    replace: "she's"
+    word: true
+    propagate_case: true
+
+  - trigger: "thz"
+    replace: "that's"
+    word: true
+    propagate_case: true
+
+  - trigger: "trz"
+    replace: "there's"
+    word: true
+    propagate_case: true
+
+  - trigger: "whoz"
+    replace: "who's"
+    word: true
+    propagate_case: true
+
+  - trigger: "whz"
+    replace: "what's"
+    word: true
+    propagate_case: true
+
+  - trigger: "wrz"
+    replace: "where's"
     word: true
     propagate_case: true
 
