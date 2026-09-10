@@ -314,7 +314,7 @@ matches:
   # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
   # trigger (falls out alphabetically adjacent to the base, e.g. kw/kws,
   # th/ths, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
-  # lv/lvs, difc/difcs).
+  # lv/lvs, dffc/dffcs).
 
   - trigger: "aa"
     replace: "any"
@@ -502,12 +502,12 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "difc"
+  - trigger: "dffc"
     replace: "difference"
     word: true
     propagate_case: true
 
-  - trigger: "difcs"
+  - trigger: "dffcs"
     replace: "differences"
     word: true
     propagate_case: true
