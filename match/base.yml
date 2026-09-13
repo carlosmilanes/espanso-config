@@ -313,7 +313,7 @@ matches:
   # per CLAUDE.md. Where a noun has a common plural, or a verb has a common
   # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
   # trigger (falls out alphabetically adjacent to the base, e.g. kw/kws,
-  # th/ths, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
+  # kk/kks, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
   # lv/lvs, dffc/dffcs).
 
   - trigger: "aa"
@@ -527,11 +527,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "ee"
-    replace: "them"
-    word: true
-    propagate_case: true
-
   - trigger: "efft"
     replace: "efficient"
     word: true
@@ -579,6 +574,16 @@ matches:
 
   - trigger: "exs"
     replace: "examples"
+    word: true
+    propagate_case: true
+
+  - trigger: "fg"
+    replace: "forget"
+    word: true
+    propagate_case: true
+
+  - trigger: "fgs"
+    replace: "forgets"
     word: true
     propagate_case: true
 
@@ -657,18 +662,28 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "jj"
+    replace: "this"
+    word: true
+    propagate_case: true
+
+  - trigger: "jjs"
+    replace: "these"
+    word: true
+    propagate_case: true
+
   - trigger: "js"
     replace: "just"
     word: true
     propagate_case: true
 
   - trigger: "kk"
-    replace: "week"
+    replace: "that"
     word: true
     propagate_case: true
 
   - trigger: "kks"
-    replace: "weeks"
+    replace: "those"
     word: true
     propagate_case: true
 
@@ -737,6 +752,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "mm"
+    replace: "them"
+    word: true
+    propagate_case: true
+
   - trigger: "mn"
     replace: "many"
     word: true
@@ -797,6 +817,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "nm"
+    replace: "name"
+    word: true
+    propagate_case: true
+
+  - trigger: "nms"
+    replace: "names"
+    word: true
+    propagate_case: true
+
   - trigger: "nn"
     replace: "not"
     word: true
@@ -838,6 +868,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "patt"
+    replace: "pattern"
+    word: true
+    propagate_case: true
+
+  - trigger: "patts"
+    replace: "patterns"
+    word: true
+    propagate_case: true
+
   - trigger: "perm"
     replace: "permission"
     word: true
@@ -845,6 +885,11 @@ matches:
 
   - trigger: "perms"
     replace: "permissions"
+    word: true
+    propagate_case: true
+
+  - trigger: "pp"
+    replace: "people"
     word: true
     propagate_case: true
 
@@ -858,6 +903,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "pvd"
+    replace: "provide"
+    word: true
+    propagate_case: true
+
+  - trigger: "pvds"
+    replace: "provides"
+    word: true
+    propagate_case: true
+
   - trigger: "qn"
     replace: "question"
     word: true
@@ -865,6 +920,16 @@ matches:
 
   - trigger: "qns"
     replace: "questions"
+    word: true
+    propagate_case: true
+
+  - trigger: "rd"
+    replace: "ready"
+    word: true
+    propagate_case: true
+
+  - trigger: "rel"
+    replace: "relevant"
     word: true
     propagate_case: true
 
@@ -890,6 +955,16 @@ matches:
 
   - trigger: "rqs"
     replace: "requests"
+    word: true
+    propagate_case: true
+
+  - trigger: "rv"
+    replace: "review"
+    word: true
+    propagate_case: true
+
+  - trigger: "rvs"
+    replace: "reviews"
     word: true
     propagate_case: true
 
@@ -920,6 +995,11 @@ matches:
 
   - trigger: "sm"
     replace: "some"
+    word: true
+    propagate_case: true
+
+  - trigger: "smtms"
+    replace: "sometimes"
     word: true
     propagate_case: true
 
@@ -959,7 +1039,7 @@ matches:
     propagate_case: true
 
   - trigger: "th"
-    replace: "that"
+    replace: "thing"
     word: true
     propagate_case: true
 
@@ -970,16 +1050,6 @@ matches:
 
   - trigger: "thds"
     replace: "threads"
-    word: true
-    propagate_case: true
-
-  - trigger: "thg"
-    replace: "thing"
-    word: true
-    propagate_case: true
-
-  - trigger: "thgs"
-    replace: "things"
     word: true
     propagate_case: true
 
@@ -1011,7 +1081,7 @@ matches:
     propagate_case: true
 
   - trigger: "ths"
-    replace: "those"
+    replace: "things"
     word: true
     propagate_case: true
 
@@ -1060,16 +1130,6 @@ matches:
 
   - trigger: "trs"
     replace: "there is"
-    word: true
-    propagate_case: true
-
-  - trigger: "ts"
-    replace: "this"
-    word: true
-    propagate_case: true
-
-  - trigger: "tss"
-    replace: "these"
     word: true
     propagate_case: true
 
@@ -1139,6 +1199,11 @@ matches:
 
   - trigger: "uu"
     replace: "but"
+    word: true
+    propagate_case: true
+
+  - trigger: "whl"
+    replace: "while"
     word: true
     propagate_case: true
 
@@ -1318,9 +1383,11 @@ matches:
   # --- Contractions (pronoun + verb) ---
   # Pronoun/word shorthand plus an appended letter for the contracted verb:
   # "d"->'d, "ll"->'ll, "r"/"rr"->'re, "v"->'ve, tacked onto "i" (I),
-  # "u"/"ur" (you), "we", or "yy" (they). The "we" forms spell out "we"
-  # ("wed", "wev"); "wll"/"wrr" stay terse because "well" would collide
-  # with the ordinary word.
+  # "u"/"ur" (you), "we", or "yy" (they). The "we" forms all stay terse -
+  # "wd"/"wv"
+  # (not "wed"/"wev") because spelling out "we'd" collides with the
+  # ordinary word "wed"; "wll"/"wrr" (not "well"/"wer") because "well" is
+  # an ordinary word too.
   # "id"/"ill"/"im"/"iv" always output a capital "I" regardless of typed
   # case - same fixed-capitalization exception as "i"/"I" in the
   # single-letter group (see Capitalization in CLAUDE.md) - so no
@@ -1362,13 +1429,8 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "wed"
+  - trigger: "wd"
     replace: "we'd"
-    word: true
-    propagate_case: true
-
-  - trigger: "wev"
-    replace: "we've"
     word: true
     propagate_case: true
 
@@ -1379,6 +1441,11 @@ matches:
 
   - trigger: "wrr"
     replace: "we're"
+    word: true
+    propagate_case: true
+
+  - trigger: "wv"
+    replace: "we've"
     word: true
     propagate_case: true
 
@@ -1425,6 +1492,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "kkz"
+    replace: "that's"
+    word: true
+    propagate_case: true
+
   - trigger: "lz"
     replace: "let's"
     word: true
@@ -1432,11 +1504,6 @@ matches:
 
   - trigger: "shz"
     replace: "she's"
-    word: true
-    propagate_case: true
-
-  - trigger: "thz"
-    replace: "that's"
     word: true
     propagate_case: true
 

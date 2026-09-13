@@ -48,6 +48,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "esc"
+    replace: "escalation"
+    word: true
+    propagate_case: true
+
+  - trigger: "escs"
+    replace: "escalations"
+    word: true
+    propagate_case: true
+
   - trigger: "feat"
     replace: "feature"
     word: true
