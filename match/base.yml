@@ -314,7 +314,11 @@ matches:
   # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
   # trigger (falls out alphabetically adjacent to the base, e.g. kw/kws,
   # kk/kks, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
-  # lv/lvs, dffc/dffcs).
+  # lv/lvs, dffc/dffcs). Verbs also get a ",,"-suffixed sibling for the
+  # -ing form (e.g. wk/wk,,/wks -> work/working/works), spelled out
+  # explicitly rather than relying on the generic ",," -> "ing" suffix
+  # mechanism below, since that mechanism can't handle spelling changes
+  # (doubled consonants, dropped "e") - it just appends "ing" verbatim.
 
   - trigger: "aa"
     replace: "any"
@@ -412,6 +416,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "bg,,"
+    replace: "beginning"
+    word: true
+    propagate_case: true
+
   - trigger: "bgs"
     replace: "begins"
     word: true
@@ -462,6 +471,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "ch,,"
+    replace: "changing"
+    word: true
+    propagate_case: true
+
   - trigger: "chs"
     replace: "changes"
     word: true
@@ -469,6 +483,11 @@ matches:
 
   - trigger: "cm"
     replace: "come"
+    word: true
+    propagate_case: true
+
+  - trigger: "cm,,"
+    replace: "coming"
     word: true
     propagate_case: true
 
@@ -519,6 +538,11 @@ matches:
 
   - trigger: "dl"
     replace: "delete"
+    word: true
+    propagate_case: true
+
+  - trigger: "dl,,"
+    replace: "deleting"
     word: true
     propagate_case: true
 
@@ -582,6 +606,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "fg,,"
+    replace: "forgetting"
+    word: true
+    propagate_case: true
+
   - trigger: "fgs"
     replace: "forgets"
     word: true
@@ -607,6 +636,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "gt,,"
+    replace: "getting"
+    word: true
+    propagate_case: true
+
   - trigger: "gts"
     replace: "gets"
     word: true
@@ -614,6 +648,11 @@ matches:
 
   - trigger: "gv"
     replace: "give"
+    word: true
+    propagate_case: true
+
+  - trigger: "gv,,"
+    replace: "giving"
     word: true
     propagate_case: true
 
@@ -629,6 +668,11 @@ matches:
 
   - trigger: "hp"
     replace: "help"
+    word: true
+    propagate_case: true
+
+  - trigger: "hp,,"
+    replace: "helping"
     word: true
     propagate_case: true
 
@@ -697,6 +741,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "kp,,"
+    replace: "keeping"
+    word: true
+    propagate_case: true
+
   - trigger: "kps"
     replace: "keeps"
     word: true
@@ -707,6 +756,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "kw,,"
+    replace: "knowing"
+    word: true
+    propagate_case: true
+
   - trigger: "kws"
     replace: "knows"
     word: true
@@ -714,6 +768,11 @@ matches:
 
   - trigger: "lk"
     replace: "like"
+    word: true
+    propagate_case: true
+
+  - trigger: "lk,,"
+    replace: "liking"
     word: true
     propagate_case: true
 
@@ -732,6 +791,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "lv,,"
+    replace: "leaving"
+    word: true
+    propagate_case: true
+
   - trigger: "lvs"
     replace: "leaves"
     word: true
@@ -744,6 +808,11 @@ matches:
 
   - trigger: "mk"
     replace: "make"
+    word: true
+    propagate_case: true
+
+  - trigger: "mk,,"
+    replace: "making"
     word: true
     propagate_case: true
 
@@ -802,6 +871,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "mv,,"
+    replace: "moving"
+    word: true
+    propagate_case: true
+
   - trigger: "mvs"
     replace: "moves"
     word: true
@@ -809,6 +883,11 @@ matches:
 
   - trigger: "nd"
     replace: "need"
+    word: true
+    propagate_case: true
+
+  - trigger: "nd,,"
+    replace: "needing"
     word: true
     propagate_case: true
 
@@ -908,6 +987,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "pvd,,"
+    replace: "providing"
+    word: true
+    propagate_case: true
+
   - trigger: "pvds"
     replace: "provides"
     word: true
@@ -943,6 +1027,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "rm,,"
+    replace: "removing"
+    word: true
+    propagate_case: true
+
   - trigger: "rms"
     replace: "removes"
     word: true
@@ -960,6 +1049,11 @@ matches:
 
   - trigger: "rv"
     replace: "review"
+    word: true
+    propagate_case: true
+
+  - trigger: "rv,,"
+    replace: "reviewing"
     word: true
     propagate_case: true
 
@@ -1023,6 +1117,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "st,,"
+    replace: "starting"
+    word: true
+    propagate_case: true
+
   - trigger: "sth"
     replace: "something"
     word: true
@@ -1065,6 +1164,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "thk,,"
+    replace: "thinking"
+    word: true
+    propagate_case: true
+
   - trigger: "thks"
     replace: "thinks"
     word: true
@@ -1088,6 +1192,11 @@ matches:
   # "tk"/"tks" -> take/takes (was think/thinks; "think" is now "thk").
   - trigger: "tk"
     replace: "take"
+    word: true
+    propagate_case: true
+
+  - trigger: "tk,,"
+    replace: "taking"
     word: true
     propagate_case: true
 
@@ -1177,6 +1286,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "und,,"
+    replace: "understanding"
+    word: true
+    propagate_case: true
+
   - trigger: "unds"
     replace: "understands"
     word: true
@@ -1184,6 +1298,11 @@ matches:
 
   - trigger: "upd"
     replace: "update"
+    word: true
+    propagate_case: true
+
+  - trigger: "upd,,"
+    replace: "updating"
     word: true
     propagate_case: true
 
@@ -1212,6 +1331,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "wk,,"
+    replace: "working"
+    word: true
+    propagate_case: true
+
   - trigger: "wks"
     replace: "works"
     word: true
@@ -1224,6 +1348,11 @@ matches:
 
   - trigger: "wt"
     replace: "want"
+    word: true
+    propagate_case: true
+
+  - trigger: "wt,,"
+    replace: "wanting"
     word: true
     propagate_case: true
 
