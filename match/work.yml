@@ -48,6 +48,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "df"
+    replace: "draft"
+    word: true
+    propagate_case: true
+
+  - trigger: "dfs"
+    replace: "drafts"
+    word: true
+    propagate_case: true
+
   - trigger: "esc"
     replace: "escalation"
     word: true
@@ -115,6 +125,26 @@ matches:
 
   - trigger: "refs"
     replace: "references"
+    word: true
+    propagate_case: true
+
+  - trigger: "srec"
+    replace: "screen recording"
+    word: true
+    propagate_case: true
+
+  - trigger: "srecs"
+    replace: "screen recordings"
+    word: true
+    propagate_case: true
+
+  - trigger: "str"
+    replace: "stream"
+    word: true
+    propagate_case: true
+
+  - trigger: "strs"
+    replace: "streams"
     word: true
     propagate_case: true
 

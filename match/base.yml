@@ -122,14 +122,6 @@ matches:
     replace: "The"
     word: true
 
-  - trigger: "l"
-    replace: "let"
-    word: true
-
-  - trigger: "L"
-    replace: "Let"
-    word: true
-
   - trigger: "m"
     replace: "me"
     word: true
@@ -200,6 +192,22 @@ matches:
 
   - trigger: "W"
     replace: "With"
+    word: true
+
+  - trigger: "x"
+    replace: "that"
+    word: true
+
+  - trigger: "X"
+    replace: "That"
+    word: true
+
+  - trigger: "z"
+    replace: "this"
+    word: true
+
+  - trigger: "Z"
+    replace: "This"
     word: true
 
   # --- Word terminations (suffix shorthand) ---
@@ -314,11 +322,7 @@ matches:
   # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
   # trigger (falls out alphabetically adjacent to the base, e.g. kw/kws,
   # kk/kks, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
-  # lv/lvs, dffc/dffcs). Verbs also get a ",,"-suffixed sibling for the
-  # -ing form (e.g. wk/wk,,/wks -> work/working/works), spelled out
-  # explicitly rather than relying on the generic ",," -> "ing" suffix
-  # mechanism below, since that mechanism can't handle spelling changes
-  # (doubled consonants, dropped "e") - it just appends "ing" verbatim.
+  # lv/lvs, dffc/dffcs).
 
   - trigger: "aa"
     replace: "any"
@@ -370,6 +374,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "ans"
+    replace: "answer"
+    word: true
+    propagate_case: true
+
+  - trigger: "anss"
+    replace: "answers"
+    word: true
+    propagate_case: true
+
   # "another" - "a" + "oo" ("other", cf. the "oo" trigger below).
   - trigger: "aoo"
     replace: "another"
@@ -388,6 +402,11 @@ matches:
 
   - trigger: "atho"
     replace: "although"
+    word: true
+    propagate_case: true
+
+  - trigger: "att"
+    replace: "attach"
     word: true
     propagate_case: true
 
@@ -413,11 +432,6 @@ matches:
 
   - trigger: "bg"
     replace: "begin"
-    word: true
-    propagate_case: true
-
-  - trigger: "bg,,"
-    replace: "beginning"
     word: true
     propagate_case: true
 
@@ -457,22 +471,12 @@ matches:
     propagate_case: true
 
   - trigger: "bt"
-    replace: "best"
-    word: true
-    propagate_case: true
-
-  - trigger: "bw"
     replace: "between"
     word: true
     propagate_case: true
 
   - trigger: "ch"
     replace: "change"
-    word: true
-    propagate_case: true
-
-  - trigger: "ch,,"
-    replace: "changing"
     word: true
     propagate_case: true
 
@@ -483,11 +487,6 @@ matches:
 
   - trigger: "cm"
     replace: "come"
-    word: true
-    propagate_case: true
-
-  - trigger: "cm,,"
-    replace: "coming"
     word: true
     propagate_case: true
 
@@ -538,11 +537,6 @@ matches:
 
   - trigger: "dl"
     replace: "delete"
-    word: true
-    propagate_case: true
-
-  - trigger: "dl,,"
-    replace: "deleting"
     word: true
     propagate_case: true
 
@@ -601,13 +595,18 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "fg"
-    replace: "forget"
+  - trigger: "fd"
+    replace: "find"
     word: true
     propagate_case: true
 
-  - trigger: "fg,,"
-    replace: "forgetting"
+  - trigger: "fds"
+    replace: "finds"
+    word: true
+    propagate_case: true
+
+  - trigger: "fg"
+    replace: "forget"
     word: true
     propagate_case: true
 
@@ -636,13 +635,18 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "gt,,"
-    replace: "getting"
+  - trigger: "gts"
+    replace: "gets"
     word: true
     propagate_case: true
 
-  - trigger: "gts"
-    replace: "gets"
+  - trigger: "gu"
+    replace: "guide"
+    word: true
+    propagate_case: true
+
+  - trigger: "gus"
+    replace: "guides"
     word: true
     propagate_case: true
 
@@ -651,28 +655,18 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "gv,,"
-    replace: "giving"
-    word: true
-    propagate_case: true
-
   - trigger: "gvs"
     replace: "gives"
     word: true
     propagate_case: true
 
-  - trigger: "hevr"
+  - trigger: "hev"
     replace: "however"
     word: true
     propagate_case: true
 
   - trigger: "hp"
     replace: "help"
-    word: true
-    propagate_case: true
-
-  - trigger: "hp,,"
-    replace: "helping"
     word: true
     propagate_case: true
 
@@ -741,11 +735,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "kp,,"
-    replace: "keeping"
-    word: true
-    propagate_case: true
-
   - trigger: "kps"
     replace: "keeps"
     word: true
@@ -753,11 +742,6 @@ matches:
 
   - trigger: "kw"
     replace: "know"
-    word: true
-    propagate_case: true
-
-  - trigger: "kw,,"
-    replace: "knowing"
     word: true
     propagate_case: true
 
@@ -771,11 +755,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "lk,,"
-    replace: "liking"
-    word: true
-    propagate_case: true
-
   - trigger: "lks"
     replace: "likes"
     word: true
@@ -786,13 +765,13 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "lv"
-    replace: "leave"
+  - trigger: "ltt"
+    replace: "little"
     word: true
     propagate_case: true
 
-  - trigger: "lv,,"
-    replace: "leaving"
+  - trigger: "lv"
+    replace: "leave"
     word: true
     propagate_case: true
 
@@ -808,11 +787,6 @@ matches:
 
   - trigger: "mk"
     replace: "make"
-    word: true
-    propagate_case: true
-
-  - trigger: "mk,,"
-    replace: "making"
     word: true
     propagate_case: true
 
@@ -871,11 +845,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "mv,,"
-    replace: "moving"
-    word: true
-    propagate_case: true
-
   - trigger: "mvs"
     replace: "moves"
     word: true
@@ -883,11 +852,6 @@ matches:
 
   - trigger: "nd"
     replace: "need"
-    word: true
-    propagate_case: true
-
-  - trigger: "nd,,"
-    replace: "needing"
     word: true
     propagate_case: true
 
@@ -987,11 +951,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "pvd,,"
-    replace: "providing"
-    word: true
-    propagate_case: true
-
   - trigger: "pvds"
     replace: "provides"
     word: true
@@ -1027,11 +986,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "rm,,"
-    replace: "removing"
-    word: true
-    propagate_case: true
-
   - trigger: "rms"
     replace: "removes"
     word: true
@@ -1049,11 +1003,6 @@ matches:
 
   - trigger: "rv"
     replace: "review"
-    word: true
-    propagate_case: true
-
-  - trigger: "rv,,"
-    replace: "reviewing"
     word: true
     propagate_case: true
 
@@ -1077,6 +1026,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "sh"
+    replace: "show"
+    word: true
+    propagate_case: true
+
   - trigger: "shc"
     replace: "shortcut"
     word: true
@@ -1084,6 +1038,11 @@ matches:
 
   - trigger: "shcs"
     replace: "shortcuts"
+    word: true
+    propagate_case: true
+
+  - trigger: "shs"
+    replace: "shows"
     word: true
     propagate_case: true
 
@@ -1117,11 +1076,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "st,,"
-    replace: "starting"
-    word: true
-    propagate_case: true
-
   - trigger: "sth"
     replace: "something"
     word: true
@@ -1129,6 +1083,11 @@ matches:
 
   - trigger: "sts"
     replace: "starts"
+    word: true
+    propagate_case: true
+
+  - trigger: "sw"
+    replace: "software"
     word: true
     propagate_case: true
 
@@ -1157,15 +1116,15 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "thho"
+    replace: "throughout"
+    word: true
+    propagate_case: true
+
   # "thk"/"thks" -> think/thinks. "think" was moved off "tk" (now "take");
   # "thk" keeps it in the "th"-cluster with the other "thing"/"though" words.
   - trigger: "thk"
     replace: "think"
-    word: true
-    propagate_case: true
-
-  - trigger: "thk,,"
-    replace: "thinking"
     word: true
     propagate_case: true
 
@@ -1192,11 +1151,6 @@ matches:
   # "tk"/"tks" -> take/takes (was think/thinks; "think" is now "thk").
   - trigger: "tk"
     replace: "take"
-    word: true
-    propagate_case: true
-
-  - trigger: "tk,,"
-    replace: "taking"
     word: true
     propagate_case: true
 
@@ -1239,6 +1193,16 @@ matches:
 
   - trigger: "trs"
     replace: "there is"
+    word: true
+    propagate_case: true
+
+  - trigger: "tsh"
+    replace: "troubleshoot"
+    word: true
+    propagate_case: true
+
+  - trigger: "tshs"
+    replace: "troubleshoots"
     word: true
     propagate_case: true
 
@@ -1286,11 +1250,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "und,,"
-    replace: "understanding"
-    word: true
-    propagate_case: true
-
   - trigger: "unds"
     replace: "understands"
     word: true
@@ -1298,11 +1257,6 @@ matches:
 
   - trigger: "upd"
     replace: "update"
-    word: true
-    propagate_case: true
-
-  - trigger: "upd,,"
-    replace: "updating"
     word: true
     propagate_case: true
 
@@ -1331,11 +1285,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "wk,,"
-    replace: "working"
-    word: true
-    propagate_case: true
-
   - trigger: "wks"
     replace: "works"
     word: true
@@ -1348,11 +1297,6 @@ matches:
 
   - trigger: "wt"
     replace: "want"
-    word: true
-    propagate_case: true
-
-  - trigger: "wt,,"
-    replace: "wanting"
     word: true
     propagate_case: true
 
@@ -1378,6 +1322,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "xx"
+    replace: "those"
+    word: true
+    propagate_case: true
+
   - trigger: "yr"
     replace: "year"
     word: true
@@ -1393,8 +1342,18 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "ytd"
+    replace: "yesterday"
+    word: true
+    propagate_case: true
+
   - trigger: "yy"
     replace: "they"
+    word: true
+    propagate_case: true
+
+  - trigger: "zz"
+    replace: "these"
     word: true
     propagate_case: true
 
@@ -1402,7 +1361,7 @@ matches:
   # Modal verbs (can/will are already covered by the single-letter "c"/"ll"
   # matches above) plus "did"/"does"/"don't" to round out the auxiliaries.
   # Each base trigger's negative contraction gets a sibling trigger with an
-  # "n" appended (e.g. "sh" -> "should", "shn" -> "shouldn't"), which falls
+  # "n" appended (e.g. "sl" -> "should", "sln" -> "shouldn't"), which falls
   # out alphabetically adjacent to the base - same convention as the plural
   # noun / 3rd-person verb siblings elsewhere in this file. "rn" follows the
   # same "n"-suffix pattern off the "r" single-letter match ("are") above.
@@ -1483,12 +1442,12 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "sh"
+  - trigger: "sl"
     replace: "should"
     word: true
     propagate_case: true
 
-  - trigger: "shn"
+  - trigger: "sln"
     replace: "shouldn't"
     word: true
     propagate_case: true
@@ -1760,6 +1719,11 @@ matches:
 
   - trigger: ";l"
     replace: "👈"
+    word: true
+
+  # Praying / hopeful.
+  - trigger: ";p"
+    replace: "🙏"
     word: true
 
   # Pleading.
