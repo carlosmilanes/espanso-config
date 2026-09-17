@@ -38,6 +38,16 @@ matches:
   # Common nouns/verbs. propagate_case + lowercase base. Plural /
   # 3rd-person "s" siblings per the base.yml conventions.
 
+  - trigger: "acc"
+    replace: "account"
+    word: true
+    propagate_case: true
+
+  - trigger: "accs"
+    replace: "accounts"
+    word: true
+    propagate_case: true
+
   - trigger: "clt"
     replace: "client"
     word: true
@@ -95,6 +105,11 @@ matches:
 
   - trigger: "gls"
     replace: "guidelines"
+    word: true
+    propagate_case: true
+
+  - trigger: "mod"
+    replace: "moderation"
     word: true
     propagate_case: true
 

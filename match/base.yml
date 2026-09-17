@@ -187,27 +187,11 @@ matches:
     word: true
 
   - trigger: "w"
-    replace: "with"
+    replace: "we"
     word: true
 
   - trigger: "W"
-    replace: "With"
-    word: true
-
-  - trigger: "x"
-    replace: "that"
-    word: true
-
-  - trigger: "X"
-    replace: "That"
-    word: true
-
-  - trigger: "z"
-    replace: "this"
-    word: true
-
-  - trigger: "Z"
-    replace: "This"
+    replace: "We"
     word: true
 
   # --- Word terminations (suffix shorthand) ---
@@ -321,7 +305,7 @@ matches:
   # per CLAUDE.md. Where a noun has a common plural, or a verb has a common
   # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
   # trigger (falls out alphabetically adjacent to the base, e.g. kw/kws,
-  # kk/kks, qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
+  # qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
   # lv/lvs, dffc/dffcs).
 
   - trigger: "aa"
@@ -336,6 +320,11 @@ matches:
 
   - trigger: "ab"
     replace: "about"
+    word: true
+    propagate_case: true
+
+  - trigger: "actl"
+    replace: "actually"
     word: true
     propagate_case: true
 
@@ -700,28 +689,8 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "jj"
-    replace: "this"
-    word: true
-    propagate_case: true
-
-  - trigger: "jjs"
-    replace: "these"
-    word: true
-    propagate_case: true
-
   - trigger: "js"
     replace: "just"
-    word: true
-    propagate_case: true
-
-  - trigger: "kk"
-    replace: "that"
-    word: true
-    propagate_case: true
-
-  - trigger: "kks"
-    replace: "those"
     word: true
     propagate_case: true
 
@@ -1097,7 +1066,7 @@ matches:
     propagate_case: true
 
   - trigger: "th"
-    replace: "thing"
+    replace: "that"
     word: true
     propagate_case: true
 
@@ -1122,7 +1091,8 @@ matches:
     propagate_case: true
 
   # "thk"/"thks" -> think/thinks. "think" was moved off "tk" (now "take");
-  # "thk" keeps it in the "th"-cluster with the other "thing"/"though" words.
+  # "thk" keeps it in the "th"-cluster alongside "though" (th itself is now
+  # "that", not "thing").
   - trigger: "thk"
     replace: "think"
     word: true
@@ -1144,7 +1114,7 @@ matches:
     propagate_case: true
 
   - trigger: "ths"
-    replace: "things"
+    replace: "those"
     word: true
     propagate_case: true
 
@@ -1196,6 +1166,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "ts"
+    replace: "this"
+    word: true
+    propagate_case: true
+
   - trigger: "tsh"
     replace: "troubleshoot"
     word: true
@@ -1203,6 +1178,11 @@ matches:
 
   - trigger: "tshs"
     replace: "troubleshoots"
+    word: true
+    propagate_case: true
+
+  - trigger: "tss"
+    replace: "these"
     word: true
     propagate_case: true
 
@@ -1239,12 +1219,7 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "un"
-    replace: "under"
-    word: true
-    propagate_case: true
-
-  # "und"/"unds" -> understand/understands (suggested trigger: "un" + "d").
+  # "und"/"unds" -> understand/understands.
   - trigger: "und"
     replace: "understand"
     word: true
@@ -1310,20 +1285,8 @@ matches:
     word: true
     propagate_case: true
 
-  # "way" is on "ww": "wa" was removed, and "what" now lives on "wh" in the
-  # Question words group.
   - trigger: "ww"
-    replace: "way"
-    word: true
-    propagate_case: true
-
-  - trigger: "wws"
-    replace: "ways"
-    word: true
-    propagate_case: true
-
-  - trigger: "xx"
-    replace: "those"
+    replace: "with"
     word: true
     propagate_case: true
 
@@ -1349,11 +1312,6 @@ matches:
 
   - trigger: "yy"
     replace: "they"
-    word: true
-    propagate_case: true
-
-  - trigger: "zz"
-    replace: "these"
     word: true
     propagate_case: true
 
@@ -1577,11 +1535,6 @@ matches:
 
   - trigger: "itz"
     replace: "it's"
-    word: true
-    propagate_case: true
-
-  - trigger: "kkz"
-    replace: "that's"
     word: true
     propagate_case: true
 
