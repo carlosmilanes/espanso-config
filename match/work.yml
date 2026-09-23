@@ -34,6 +34,55 @@ matches:
     word: true
     propagate_case: true
 
+  # --- Platform names ---
+  # Social/review platform names, ":"-prefixed like the ";"-prefixed
+  # symbol/emoji groups in base.yml. Proper nouns with one fixed
+  # capitalization, so no propagate_case (cf. "sk" -> "Slack" above).
+
+  - trigger: ":fb"
+    replace: "Facebook"
+    word: true
+
+  - trigger: ":gg"
+    replace: "Google"
+    word: true
+
+  - trigger: ":ig"
+    replace: "Instagram"
+    word: true
+
+  - trigger: ":li"
+    replace: "LinkedIn"
+    word: true
+
+  - trigger: ":rd"
+    replace: "Reddit"
+    word: true
+
+  - trigger: ":th"
+    replace: "Threads"
+    word: true
+
+  - trigger: ":tp"
+    replace: "Trustpilot"
+    word: true
+
+  - trigger: ":tt"
+    replace: "TikTok"
+    word: true
+
+  - trigger: ":wa"
+    replace: "WhatsApp"
+    word: true
+
+  - trigger: ":x"
+    replace: "X"
+    word: true
+
+  - trigger: ":yt"
+    replace: "YouTube"
+    word: true
+
   # --- Generic work terms ---
   # Common nouns/verbs. propagate_case + lowercase base. Plural /
   # 3rd-person "s" siblings per the base.yml conventions.

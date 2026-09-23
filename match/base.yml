@@ -363,6 +363,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "alth"
+    replace: "although"
+    word: true
+    propagate_case: true
+
   - trigger: "ans"
     replace: "answer"
     word: true
@@ -386,11 +391,6 @@ matches:
 
   - trigger: "ath"
     replace: "anything"
-    word: true
-    propagate_case: true
-
-  - trigger: "atho"
-    replace: "although"
     word: true
     propagate_case: true
 
@@ -611,6 +611,11 @@ matches:
 
   - trigger: "fr"
     replace: "from"
+    word: true
+    propagate_case: true
+
+  - trigger: "fs"
+    replace: "first"
     word: true
     propagate_case: true
 
@@ -995,6 +1000,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "sec"
+    replace: "second"
+    word: true
+    propagate_case: true
+
+  - trigger: "secs"
+    replace: "seconds"
+    word: true
+    propagate_case: true
+
   - trigger: "sh"
     replace: "show"
     word: true
@@ -1057,6 +1072,11 @@ matches:
 
   - trigger: "sw"
     replace: "software"
+    word: true
+    propagate_case: true
+
+  - trigger: "swr"
+    replace: "somewhere"
     word: true
     propagate_case: true
 
@@ -1368,6 +1388,19 @@ matches:
     word: true
     propagate_case: true
 
+  # "hsn"/"hvn" -> hasn't/haven't. "hs" (has) has no shorthand of its own,
+  # but "hvn" pairs with "hv" (have) in the mnemonic group above, same
+  # base + "n" negative-contraction pattern as the rest of this group.
+  - trigger: "hsn"
+    replace: "hasn't"
+    word: true
+    propagate_case: true
+
+  - trigger: "hvn"
+    replace: "haven't"
+    word: true
+    propagate_case: true
+
   - trigger: "mg"
     replace: "might"
     word: true
@@ -1545,6 +1578,11 @@ matches:
 
   - trigger: "shz"
     replace: "she's"
+    word: true
+    propagate_case: true
+
+  - trigger: "thz"
+    replace: "that's"
     word: true
     propagate_case: true
 
