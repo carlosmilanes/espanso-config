@@ -122,6 +122,14 @@ matches:
     replace: "The"
     word: true
 
+  - trigger: "l"
+    replace: "let"
+    word: true
+
+  - trigger: "L"
+    replace: "Let"
+    word: true
+
   - trigger: "m"
     replace: "me"
     word: true
@@ -160,6 +168,14 @@ matches:
 
   - trigger: "R"
     replace: "Are"
+    word: true
+
+  - trigger: "s"
+    replace: "is"
+    word: true
+
+  - trigger: "S"
+    replace: "Is"
     word: true
 
   - trigger: "t"
@@ -306,7 +322,7 @@ matches:
   # 3rd-person-singular form, that form gets its own "s"-suffixed sibling
   # trigger (falls out alphabetically adjacent to the base, e.g. kw/kws,
   # qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
-  # lv/lvs, dffc/dffcs).
+  # lv/lvs, diffc/diffcs).
 
   - trigger: "aa"
     replace: "any"
@@ -353,11 +369,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "al"
-    replace: "also"
-    word: true
-    propagate_case: true
-
   - trigger: "alr"
     replace: "already"
     word: true
@@ -375,6 +386,11 @@ matches:
 
   - trigger: "anss"
     replace: "answers"
+    word: true
+    propagate_case: true
+
+  - trigger: "ao"
+    replace: "also"
     word: true
     propagate_case: true
 
@@ -464,6 +480,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "cf"
+    replace: "confirm"
+    word: true
+    propagate_case: true
+
+  - trigger: "cfs"
+    replace: "confirms"
+    word: true
+    propagate_case: true
+
   - trigger: "ch"
     replace: "change"
     word: true
@@ -499,6 +525,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "currl"
+    replace: "currently"
+    word: true
+    propagate_case: true
+
   - trigger: "cx"
     replace: "context"
     word: true
@@ -509,18 +540,18 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "dffc"
+  - trigger: "diff"
+    replace: "different"
+    word: true
+    propagate_case: true
+
+  - trigger: "diffc"
     replace: "difference"
     word: true
     propagate_case: true
 
-  - trigger: "dffcs"
+  - trigger: "diffcs"
     replace: "differences"
-    word: true
-    propagate_case: true
-
-  - trigger: "diff"
-    replace: "different"
     word: true
     propagate_case: true
 
@@ -915,6 +946,26 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "pss"
+    replace: "process"
+    word: true
+    propagate_case: true
+
+  - trigger: "psss"
+    replace: "processes"
+    word: true
+    propagate_case: true
+
+  - trigger: "pt"
+    replace: "prompt"
+    word: true
+    propagate_case: true
+
+  - trigger: "pts"
+    replace: "prompts"
+    word: true
+    propagate_case: true
+
   - trigger: "pv"
     replace: "previous"
     word: true
@@ -947,6 +998,16 @@ matches:
 
   - trigger: "rel"
     replace: "relevant"
+    word: true
+    propagate_case: true
+
+  - trigger: "res"
+    replace: "result"
+    word: true
+    propagate_case: true
+
+  - trigger: "ress"
+    replace: "results"
     word: true
     propagate_case: true
 
@@ -1037,6 +1098,16 @@ matches:
 
   - trigger: "smtms"
     replace: "sometimes"
+    word: true
+    propagate_case: true
+
+  - trigger: "sp"
+    replace: "step"
+    word: true
+    propagate_case: true
+
+  - trigger: "sps"
+    replace: "steps"
     word: true
     propagate_case: true
 
@@ -1358,6 +1429,13 @@ matches:
 
   # "c" (can, single-letter group) + "n" -> "can't", same pattern as the
   # other "n"-suffixed negatives in this group.
+  # "cl" (could) + "v" -> "could've", same "'ve" letter as the contractions
+  # group below.
+  - trigger: "clv"
+    replace: "could've"
+    word: true
+    propagate_case: true
+
   - trigger: "cn"
     replace: "can't"
     word: true
