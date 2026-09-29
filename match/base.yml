@@ -1001,16 +1001,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "res"
-    replace: "result"
-    word: true
-    propagate_case: true
-
-  - trigger: "ress"
-    replace: "results"
-    word: true
-    propagate_case: true
-
   - trigger: "rg"
     replace: "right"
     word: true
@@ -1033,6 +1023,16 @@ matches:
 
   - trigger: "rqs"
     replace: "requests"
+    word: true
+    propagate_case: true
+
+  - trigger: "rs"
+    replace: "result"
+    word: true
+    propagate_case: true
+
+  - trigger: "rss"
+    replace: "results"
     word: true
     propagate_case: true
 
