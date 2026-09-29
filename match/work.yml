@@ -97,6 +97,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "bp"
+    replace: "blueprint"
+    word: true
+    propagate_case: true
+
+  - trigger: "bps"
+    replace: "blueprints"
+    word: true
+    propagate_case: true
+
   - trigger: "clt"
     replace: "client"
     word: true
