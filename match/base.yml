@@ -81,14 +81,6 @@ matches:
     replace: "For"
     word: true
 
-  - trigger: "g"
-    replace: "go"
-    word: true
-
-  - trigger: "G"
-    replace: "Go"
-    word: true
-
   - trigger: "h"
     replace: "how"
     word: true
@@ -139,19 +131,11 @@ matches:
     word: true
 
   - trigger: "n"
-    replace: "now"
+    replace: "no"
     word: true
 
   - trigger: "N"
-    replace: "Now"
-    word: true
-
-  - trigger: "o"
-    replace: "of"
-    word: true
-
-  - trigger: "O"
-    replace: "Of"
+    replace: "No"
     word: true
 
   - trigger: "p"
@@ -168,14 +152,6 @@ matches:
 
   - trigger: "R"
     replace: "Are"
-    word: true
-
-  - trigger: "s"
-    replace: "is"
-    word: true
-
-  - trigger: "S"
-    replace: "Is"
     word: true
 
   - trigger: "t"
@@ -203,11 +179,11 @@ matches:
     word: true
 
   - trigger: "w"
-    replace: "we"
+    replace: "with"
     word: true
 
   - trigger: "W"
-    replace: "We"
+    replace: "With"
     word: true
 
   # --- Word terminations (suffix shorthand) ---
@@ -710,6 +686,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "img"
+    replace: "image"
+    word: true
+    propagate_case: true
+
+  - trigger: "imgs"
+    replace: "images"
+    word: true
+    propagate_case: true
+
   - trigger: "imp"
     replace: "important"
     word: true
@@ -1091,16 +1077,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "sm"
-    replace: "some"
-    word: true
-    propagate_case: true
-
-  - trigger: "smtms"
-    replace: "sometimes"
-    word: true
-    propagate_case: true
-
   - trigger: "sp"
     replace: "step"
     word: true
@@ -1127,7 +1103,7 @@ matches:
     propagate_case: true
 
   - trigger: "st"
-    replace: "start"
+    replace: "sometime"
     word: true
     propagate_case: true
 
@@ -1137,7 +1113,7 @@ matches:
     propagate_case: true
 
   - trigger: "sts"
-    replace: "starts"
+    replace: "sometimes"
     word: true
     propagate_case: true
 
@@ -1191,6 +1167,11 @@ matches:
 
   - trigger: "thks"
     replace: "thinks"
+    word: true
+    propagate_case: true
+
+  - trigger: "thn"
+    replace: "than"
     word: true
     propagate_case: true
 
@@ -1274,16 +1255,6 @@ matches:
 
   - trigger: "tss"
     replace: "these"
-    word: true
-    propagate_case: true
-
-  - trigger: "tt"
-    replace: "team"
-    word: true
-    propagate_case: true
-
-  - trigger: "tts"
-    replace: "teams"
     word: true
     propagate_case: true
 
@@ -1373,11 +1344,6 @@ matches:
 
   - trigger: "wth"
     replace: "whether"
-    word: true
-    propagate_case: true
-
-  - trigger: "ww"
-    replace: "with"
     word: true
     propagate_case: true
 
@@ -1479,6 +1445,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "isn"
+    replace: "isn't"
+    word: true
+    propagate_case: true
+
   - trigger: "mg"
     replace: "might"
     word: true
@@ -1491,6 +1462,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "mgv"
+    replace: "might've"
+    word: true
+    propagate_case: true
+
   - trigger: "mu"
     replace: "must"
     word: true
@@ -1498,6 +1474,11 @@ matches:
 
   - trigger: "mun"
     replace: "mustn't"
+    word: true
+    propagate_case: true
+
+  - trigger: "muv"
+    replace: "must've"
     word: true
     propagate_case: true
 
@@ -1521,9 +1502,8 @@ matches:
     word: true
     propagate_case: true
 
-  # "sn" -> "isn't", following this group's base + "n" negative pattern.
-  - trigger: "sn"
-    replace: "isn't"
+  - trigger: "slv"
+    replace: "should've"
     word: true
     propagate_case: true
 
@@ -1534,6 +1514,11 @@ matches:
 
   - trigger: "wln"
     replace: "wouldn't"
+    word: true
+    propagate_case: true
+
+  - trigger: "wlv"
+    replace: "would've"
     word: true
     propagate_case: true
 
@@ -1714,10 +1699,6 @@ matches:
   # ";" + key name expands to that key's Mac symbol. No propagate_case -
   # these are fixed glyphs, not case-derivable text.
 
-  - trigger: ";alt"
-    replace: "⌥"
-    word: true
-
   - trigger: ";bs"
     replace: "⌫"
     word: true
@@ -1728,6 +1709,10 @@ matches:
 
   - trigger: ";ctrl"
     replace: "⌃"
+    word: true
+
+  - trigger: ";opt"
+    replace: "⌥"
     word: true
 
   - trigger: ";shift"
