@@ -126,6 +126,21 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "nn"
+    replace: "ningún"
+    propagate_case: true
+    word: true
+
+  - trigger: "nna"
+    replace: "ninguna"
+    propagate_case: true
+    word: true
+
+  - trigger: "nno"
+    replace: "ninguno"
+    propagate_case: true
+    word: true
+
   - trigger: "pq"
     replace: "porque"
     propagate_case: true
