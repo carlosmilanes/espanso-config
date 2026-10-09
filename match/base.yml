@@ -65,14 +65,6 @@ matches:
     replace: "Can"
     word: true
 
-  - trigger: "d"
-    replace: "do"
-    word: true
-
-  - trigger: "D"
-    replace: "Do"
-    word: true
-
   - trigger: "f"
     replace: "for"
     word: true
@@ -460,23 +452,13 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "cm"
-    replace: "come"
-    word: true
-    propagate_case: true
-
-  - trigger: "cmm"
+  - trigger: "comm"
     replace: "comment"
     word: true
     propagate_case: true
 
-  - trigger: "cmms"
+  - trigger: "comms"
     replace: "comments"
-    word: true
-    propagate_case: true
-
-  - trigger: "cms"
-    replace: "comes"
     word: true
     propagate_case: true
 
@@ -1383,11 +1365,6 @@ matches:
 
   - trigger: "cn"
     replace: "can't"
-    word: true
-    propagate_case: true
-
-  - trigger: "dd"
-    replace: "did"
     word: true
     propagate_case: true
 

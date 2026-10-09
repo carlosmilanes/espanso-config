@@ -1,5 +1,13 @@
 matches:
   # --- Single-letter Spanish words ---
+  - trigger: "d"
+    replace: "de"
+    word: true
+
+  - trigger: "D"
+    replace: "De"
+    word: true
+
   - trigger: "k"
     replace: "la"
     word: true
@@ -32,14 +40,60 @@ matches:
     replace: "Que"
     word: true
 
+  - trigger: "s"
+    replace: "se"
+    word: true
+
+  - trigger: "S"
+    replace: "Se"
+    word: true
+
+  - trigger: "x"
+    replace: "por"
+    word: true
+
+  - trigger: "X"
+    replace: "Por"
+    word: true
+
   # --- Spanish abbreviations ---
-  # "c/" has only one real letter, so explicit pair instead of propagate_case.
-  - trigger: "c/"
+  # "{" is Shift+"[", so it gives the capitalized form.
+  - trigger: "["
     replace: "con"
     word: true
 
-  - trigger: "C/"
+  - trigger: "{"
     replace: "Con"
+    word: true
+
+  - trigger: "cd"
+    replace: "cuando"
+    propagate_case: true
+    word: true
+
+  - trigger: "cdd"
+    replace: "cuándo"
+    propagate_case: true
+    word: true
+
+  - trigger: "cm"
+    replace: "como"
+    propagate_case: true
+    word: true
+
+  - trigger: "cmm"
+    replace: "cómo"
+    propagate_case: true
+    word: true
+
+  - trigger: "dd"
+    replace: "desde"
+    propagate_case: true
+    word: true
+
+  - trigger: "dnn"
+    replace: "dónde"
+    propagate_case: true
     word: true
 
   - trigger: "dp"
@@ -57,14 +111,52 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "ms"
+    replace: "mientras"
+    propagate_case: true
+    word: true
+
+  - trigger: "pq"
+    replace: "porque"
+    propagate_case: true
+    word: true
+
+  - trigger: "pqq"
+    replace: "por qué"
+    propagate_case: true
+    word: true
+
+  - trigger: "pr"
+    replace: "pero"
+    propagate_case: true
+    word: true
+
+  - trigger: "qq"
+    replace: "qué"
+    propagate_case: true
+    word: true
+
+  - trigger: "tb"
+    replace: "también"
+    propagate_case: true
+    word: true
+
   # --- Spanish word terminations (suffix shorthand) ---
   # right_word: true (not word: true) so these fire as a suffix glued onto
   # the word in progress, only once a boundary follows. This keeps "cc"
   # from firing inside English words like "access" or "account".
+  - trigger: "ann"
+    replace: "ando"
+    right_word: true
+
   - trigger: "cc"
     replace: "ción"
     right_word: true
 
   - trigger: "ccs"
     replace: "ciones"
+    right_word: true
+
+  - trigger: "ienn"
+    replace: "iendo"
     right_word: true
