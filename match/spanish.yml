@@ -66,6 +66,11 @@ matches:
     replace: "Con"
     word: true
 
+  - trigger: "cc"
+    replace: "con"
+    propagate_case: true
+    word: true
+
   - trigger: "cd"
     replace: "cuando"
     propagate_case: true
@@ -98,6 +103,11 @@ matches:
 
   - trigger: "dp"
     replace: "después"
+    propagate_case: true
+    word: true
+
+  - trigger: "hh"
+    replace: "hay"
     propagate_case: true
     word: true
 
@@ -141,6 +151,26 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "oa"
+    replace: "otra"
+    propagate_case: true
+    word: true
+
+  - trigger: "oas"
+    replace: "otras"
+    propagate_case: true
+    word: true
+
+  - trigger: "oo"
+    replace: "otro"
+    propagate_case: true
+    word: true
+
+  - trigger: "oos"
+    replace: "otros"
+    propagate_case: true
+    word: true
+
   - trigger: "pq"
     replace: "porque"
     propagate_case: true
@@ -161,6 +191,11 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "sb"
+    replace: "sobre"
+    propagate_case: true
+    word: true
+
   - trigger: "sp"
     replace: "siempre"
     propagate_case: true
@@ -173,18 +208,17 @@ matches:
 
   # --- Spanish word terminations (suffix shorthand) ---
   # right_word: true (not word: true) so these fire as a suffix glued onto
-  # the word in progress, only once a boundary follows. This keeps "cc"
-  # from firing inside English words like "access" or "account".
-  - trigger: "ann"
-    replace: "ando"
-    right_word: true
-
-  - trigger: "cc"
+  # the word in progress, only once a boundary follows.
+  - trigger: ";;"
     replace: "ción"
     right_word: true
 
-  - trigger: "ccs"
+  - trigger: ";;s"
     replace: "ciones"
+    right_word: true
+
+  - trigger: "ann"
+    replace: "ando"
     right_word: true
 
   - trigger: "ienn"

@@ -215,11 +215,6 @@ matches:
   # instead of adding a line break; pasting via the clipboard avoids
   # firing that Enter keydown (scoped per-match). See CLAUDE.md.
 
-  # Blank line (two newlines) after whatever you just typed.
-  - trigger: ";;"
-    replace: "\n\n"
-    force_mode: clipboard
-
   # Markdown horizontal rule on its own line, e.g. to divide sections
   # while drafting a message to an LLM chat UI.
   - trigger: "lll"
@@ -346,8 +341,8 @@ matches:
     word: true
     propagate_case: true
 
-  # "another" - "a" + "oo" ("other", cf. the "oo" trigger below).
-  - trigger: "aoo"
+  # "another" - "a" + "ot" ("other", cf. the "ot" trigger below).
+  - trigger: "aot"
     replace: "another"
     word: true
     propagate_case: true
@@ -817,11 +812,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "nn"
-    replace: "not"
-    word: true
-    propagate_case: true
-
   - trigger: "nth"
     replace: "nothing"
     word: true
@@ -837,17 +827,17 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "oo"
+  - trigger: "ot"
     replace: "other"
     word: true
     propagate_case: true
 
-  - trigger: "oos"
+  - trigger: "ots"
     replace: "others"
     word: true
     propagate_case: true
 
-  # "otherwise" - "o" + "w", loosely echoing the "oo" ("other") trigger.
+  # "otherwise" - "o" + "w", loosely echoing the "ot" ("other") trigger.
   - trigger: "ow"
     replace: "otherwise"
     word: true
@@ -993,7 +983,7 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "sb"
+  - trigger: "sbd"
     replace: "somebody"
     word: true
     propagate_case: true
