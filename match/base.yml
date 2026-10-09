@@ -747,11 +747,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "mm"
-    replace: "them"
-    word: true
-    propagate_case: true
-
   - trigger: "mn"
     replace: "many"
     word: true
@@ -1164,6 +1159,11 @@ matches:
 
   - trigger: "tm"
     replace: "time"
+    word: true
+    propagate_case: true
+
+  - trigger: "tmm"
+    replace: "them"
     word: true
     propagate_case: true
 

@@ -111,6 +111,11 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "mm"
+    replace: "más"
+    propagate_case: true
+    word: true
+
   - trigger: "ms"
     replace: "mientras"
     propagate_case: true
