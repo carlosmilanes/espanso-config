@@ -1038,16 +1038,6 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "sp"
-    replace: "step"
-    word: true
-    propagate_case: true
-
-  - trigger: "sps"
-    replace: "steps"
-    word: true
-    propagate_case: true
-
   - trigger: "sr"
     replace: "sure"
     word: true
@@ -1064,7 +1054,7 @@ matches:
     propagate_case: true
 
   - trigger: "st"
-    replace: "sometime"
+    replace: "step"
     word: true
     propagate_case: true
 
@@ -1073,8 +1063,18 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "sts"
+  - trigger: "stm"
+    replace: "sometime"
+    word: true
+    propagate_case: true
+
+  - trigger: "stms"
     replace: "sometimes"
+    word: true
+    propagate_case: true
+
+  - trigger: "sts"
+    replace: "steps"
     word: true
     propagate_case: true
 

@@ -116,6 +116,11 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "nc"
+    replace: "nunca"
+    propagate_case: true
+    word: true
+
   - trigger: "pq"
     replace: "porque"
     propagate_case: true
@@ -133,6 +138,11 @@ matches:
 
   - trigger: "qq"
     replace: "qué"
+    propagate_case: true
+    word: true
+
+  - trigger: "sp"
+    replace: "siempre"
     propagate_case: true
     word: true
 
