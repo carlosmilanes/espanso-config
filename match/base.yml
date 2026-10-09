@@ -106,22 +106,6 @@ matches:
     replace: "And"
     word: true
 
-  - trigger: "k"
-    replace: "the"
-    word: true
-
-  - trigger: "K"
-    replace: "The"
-    word: true
-
-  - trigger: "l"
-    replace: "let"
-    word: true
-
-  - trigger: "L"
-    replace: "Let"
-    word: true
-
   - trigger: "m"
     replace: "me"
     word: true
@@ -136,14 +120,6 @@ matches:
 
   - trigger: "N"
     replace: "No"
-    word: true
-
-  - trigger: "p"
-    replace: "put"
-    word: true
-
-  - trigger: "P"
-    replace: "Put"
     word: true
 
   - trigger: "r"
@@ -184,6 +160,14 @@ matches:
 
   - trigger: "W"
     replace: "With"
+    word: true
+
+  - trigger: "z"
+    replace: "the"
+    word: true
+
+  - trigger: "Z"
+    replace: "The"
     word: true
 
   # --- Word terminations (suffix shorthand) ---
@@ -748,11 +732,6 @@ matches:
 
   - trigger: "lks"
     replace: "likes"
-    word: true
-    propagate_case: true
-
-  - trigger: "ll"
-    replace: "will"
     word: true
     propagate_case: true
 

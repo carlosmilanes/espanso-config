@@ -1,0 +1,70 @@
+matches:
+  # --- Single-letter Spanish words ---
+  - trigger: "k"
+    replace: "la"
+    word: true
+
+  - trigger: "K"
+    replace: "La"
+    word: true
+
+  - trigger: "l"
+    replace: "el"
+    word: true
+
+  - trigger: "L"
+    replace: "El"
+    word: true
+
+  - trigger: "p"
+    replace: "para"
+    word: true
+
+  - trigger: "P"
+    replace: "Para"
+    word: true
+
+  - trigger: "q"
+    replace: "que"
+    word: true
+
+  - trigger: "Q"
+    replace: "Que"
+    word: true
+
+  # --- Spanish abbreviations ---
+  # "c/" has only one real letter, so explicit pair instead of propagate_case.
+  - trigger: "c/"
+    replace: "con"
+    word: true
+
+  - trigger: "C/"
+    replace: "Con"
+    word: true
+
+  - trigger: "dp"
+    replace: "después"
+    propagate_case: true
+    word: true
+
+  - trigger: "kk"
+    replace: "las"
+    propagate_case: true
+    word: true
+
+  - trigger: "ll"
+    replace: "los"
+    propagate_case: true
+    word: true
+
+  # --- Spanish word terminations (suffix shorthand) ---
+  # right_word: true (not word: true) so these fire as a suffix glued onto
+  # the word in progress, only once a boundary follows. This keeps "cc"
+  # from firing inside English words like "access" or "account".
+  - trigger: "cc"
+    replace: "ción"
+    right_word: true
+
+  - trigger: "ccs"
+    replace: "ciones"
+    right_word: true

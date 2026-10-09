@@ -1,0 +1,11 @@
+matches:
+  # --- Portuguese word terminations (suffix shorthand) ---
+  # right_word: true (not word: true) so these fire as a suffix glued onto
+  # the word in progress, only once a boundary follows.
+  - trigger: "cao"
+    replace: "ção"
+    right_word: true
+
+  - trigger: "coes"
+    replace: "ções"
+    right_word: true
