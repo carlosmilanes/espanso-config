@@ -66,6 +66,11 @@ matches:
     replace: "Con"
     word: true
 
+  - trigger: "aq"
+    replace: "aquí"
+    propagate_case: true
+    word: true
+
   - trigger: "cc"
     replace: "con"
     propagate_case: true
@@ -91,8 +96,23 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "cq"
+    replace: "cualquier"
+    propagate_case: true
+    word: true
+
+  - trigger: "cqr"
+    replace: "cualquiera"
+    propagate_case: true
+    word: true
+
   - trigger: "dd"
     replace: "desde"
+    propagate_case: true
+    word: true
+
+  - trigger: "dl"
+    replace: "del"
     propagate_case: true
     word: true
 
@@ -106,8 +126,18 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "ent"
+    replace: "entonces"
+    propagate_case: true
+    word: true
+
   - trigger: "hh"
     replace: "hay"
+    propagate_case: true
+    word: true
+
+  - trigger: "hs"
+    replace: "hasta"
     propagate_case: true
     word: true
 
@@ -118,6 +148,11 @@ matches:
 
   - trigger: "ll"
     replace: "los"
+    propagate_case: true
+    word: true
+
+  - trigger: "ma"
+    replace: "mañana"
     propagate_case: true
     word: true
 
@@ -148,6 +183,11 @@ matches:
 
   - trigger: "nno"
     replace: "ninguno"
+    propagate_case: true
+    word: true
+
+  - trigger: "ns"
+    replace: "nosotros"
     propagate_case: true
     word: true
 
@@ -206,15 +246,34 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "tvv"
+    replace: "todavía"
+    propagate_case: true
+    word: true
+
+  - trigger: "uu"
+    replace: "muy"
+    propagate_case: true
+    word: true
+
+  - trigger: "xf"
+    replace: "por favor"
+    propagate_case: true
+    word: true
+
   # --- Spanish word terminations (suffix shorthand) ---
   # right_word: true (not word: true) so these fire as a suffix glued onto
   # the word in progress, only once a boundary follows.
-  - trigger: ";;"
-    replace: "ción"
+  - trigger: ",."
+    replace: "ión"
     right_word: true
 
-  - trigger: ";;s"
-    replace: "ciones"
+  - trigger: ",.s"
+    replace: "iones"
+    right_word: true
+
+  - trigger: "::"
+    replace: "mente"
     right_word: true
 
   - trigger: "ann"

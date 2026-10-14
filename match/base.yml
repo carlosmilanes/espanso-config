@@ -171,22 +171,14 @@ matches:
   # typed-case signal to derive a capitalized/ALL-CAPS form from.
   #
   # Plurals: append "s" to the base termination trigger to get its
-  # regular plural (e.g. ",." -> "tion", ",.s" -> "tions").
+  # regular plural (e.g. "//" -> "ness", "//s" -> "nesses").
 
   - trigger: ",,"
     replace: "ing"
     right_word: true
 
-  - trigger: ",."
-    replace: "tion"
-    right_word: true
-
   - trigger: ",.."
     replace: "tional"
-    right_word: true
-
-  - trigger: ",.s"
-    replace: "tions"
     right_word: true
 
   - trigger: "//"
@@ -195,10 +187,6 @@ matches:
 
   - trigger: "//s"
     replace: "nesses"
-    right_word: true
-
-  - trigger: "::"
-    replace: "ment"
     right_word: true
 
   - trigger: "::s"
@@ -492,12 +480,12 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "dl"
+  - trigger: "dlt"
     replace: "delete"
     word: true
     propagate_case: true
 
-  - trigger: "dls"
+  - trigger: "dlts"
     replace: "deletes"
     word: true
     propagate_case: true
@@ -1255,11 +1243,6 @@ matches:
 
   - trigger: "ur"
     replace: "your"
-    word: true
-    propagate_case: true
-
-  - trigger: "uu"
-    replace: "but"
     word: true
     propagate_case: true
 
