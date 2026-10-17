@@ -66,6 +66,11 @@ matches:
     replace: "Con"
     word: true
 
+  - trigger: "aa"
+    replace: "ahora"
+    propagate_case: true
+    word: true
+
   - trigger: "aq"
     replace: "aquí"
     propagate_case: true
@@ -128,6 +133,11 @@ matches:
 
   - trigger: "ent"
     replace: "entonces"
+    propagate_case: true
+    word: true
+
+  - trigger: "ey"
+    replace: "estoy"
     propagate_case: true
     word: true
 
@@ -246,6 +256,11 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "tco"
+    replace: "tampoco"
+    propagate_case: true
+    word: true
+
   - trigger: "tvv"
     replace: "todavía"
     propagate_case: true
@@ -272,7 +287,7 @@ matches:
     replace: "iones"
     right_word: true
 
-  - trigger: "::"
+  - trigger: ";;"
     replace: "mente"
     right_word: true
 

@@ -138,14 +138,6 @@ matches:
     replace: "You"
     word: true
 
-  - trigger: "v"
-    replace: "very"
-    word: true
-
-  - trigger: "V"
-    replace: "Very"
-    word: true
-
   - trigger: "w"
     replace: "with"
     word: true
@@ -187,10 +179,6 @@ matches:
 
   - trigger: "//s"
     replace: "nesses"
-    right_word: true
-
-  - trigger: "::s"
-    replace: "ments"
     right_word: true
 
   # --- Immediate newline shortcuts ---
@@ -259,11 +247,6 @@ matches:
   # qn/qns, tm/tms, imp/impc, st/sts, bg/bgs, nd/nds, lk/lks,
   # lv/lvs, diffc/diffcs).
 
-  - trigger: "aa"
-    replace: "any"
-    word: true
-    propagate_case: true
-
   - trigger: "aaw"
     replace: "anyway"
     word: true
@@ -296,11 +279,6 @@ matches:
 
   - trigger: "ag"
     replace: "again"
-    word: true
-    propagate_case: true
-
-  - trigger: "ah"
-    replace: "ahead"
     word: true
     propagate_case: true
 
@@ -442,6 +420,11 @@ matches:
 
   - trigger: "comms"
     replace: "comments"
+    word: true
+    propagate_case: true
+
+  - trigger: "corr"
+    replace: "corresponding"
     word: true
     propagate_case: true
 
@@ -815,6 +798,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "og"
+    replace: "object group"
+    word: true
+    propagate_case: true
+
+  - trigger: "ogs"
+    replace: "object groups"
+    word: true
+    propagate_case: true
+
   - trigger: "ot"
     replace: "other"
     word: true
@@ -853,6 +846,11 @@ matches:
 
   - trigger: "perms"
     replace: "permissions"
+    word: true
+    propagate_case: true
+
+  - trigger: "poss"
+    replace: "possible"
     word: true
     propagate_case: true
 
@@ -1160,6 +1158,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "tog"
+    replace: "together"
+    word: true
+    propagate_case: true
+
   # "tr" -> "there"; + "r" ("are", cf. single-letter "r") -> "there are";
   # + "s" -> "there is".
   - trigger: "tr"
@@ -1243,6 +1246,16 @@ matches:
 
   - trigger: "ur"
     replace: "your"
+    word: true
+    propagate_case: true
+
+  - trigger: "vr"
+    replace: "very"
+    word: true
+    propagate_case: true
+
+  - trigger: "wdut"
+    replace: "what do you think?"
     word: true
     propagate_case: true
 
@@ -1704,6 +1717,10 @@ matches:
     replace: "👈"
     word: true
 
+  - trigger: ";ok"
+    replace: "👍"
+    word: true
+
   # Praying / hopeful.
   - trigger: ";p"
     replace: "🙏"
@@ -1741,10 +1758,6 @@ matches:
 
   - trigger: ";s6"
     replace: "😭"
-    word: true
-
-  - trigger: ";th"
-    replace: "👍"
     word: true
 
   - trigger: ";u"
