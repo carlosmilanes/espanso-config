@@ -333,6 +333,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "avl"
+    replace: "available"
+    propagate_case: true
+    word: true
+
   - trigger: "aw"
     replace: "always"
     word: true
@@ -928,6 +933,11 @@ matches:
     replace: "remove"
     word: true
     propagate_case: true
+
+  - trigger: "rmb"
+    replace: "remember"
+    propagate_case: true
+    word: true
 
   - trigger: "rms"
     replace: "removes"

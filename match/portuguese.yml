@@ -9,3 +9,14 @@ matches:
   - trigger: "coes"
     replace: "ções"
     right_word: true
+
+  # --- Portuguese abbreviations ---
+  - trigger: "nao"
+    replace: "não"
+    propagate_case: true
+    word: true
+
+  - trigger: "sao"
+    replace: "são"
+    propagate_case: true
+    word: true
