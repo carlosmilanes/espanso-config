@@ -86,11 +86,6 @@ matches:
     propagate_case: true
     word: true
 
-  - trigger: "cc"
-    replace: "con"
-    propagate_case: true
-    word: true
-
   - trigger: "cd"
     replace: "cuando"
     propagate_case: true

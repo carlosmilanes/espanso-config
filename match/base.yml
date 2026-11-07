@@ -418,12 +418,12 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "comm"
+  - trigger: "cmt"
     replace: "comment"
     word: true
     propagate_case: true
 
-  - trigger: "comms"
+  - trigger: "cmts"
     replace: "comments"
     word: true
     propagate_case: true
@@ -723,13 +723,13 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "mo"
-    replace: "more"
+  - trigger: "moo"
+    replace: "most"
     word: true
     propagate_case: true
 
-  - trigger: "moo"
-    replace: "most"
+  - trigger: "mr"
+    replace: "more"
     word: true
     propagate_case: true
 
@@ -806,12 +806,18 @@ matches:
   - trigger: "og"
     replace: "object group"
     word: true
-    propagate_case: true
+
+  - trigger: "Og"
+    replace: "Object group"
+    word: true
 
   - trigger: "ogs"
     replace: "object groups"
     word: true
-    propagate_case: true
+
+  - trigger: "Ogs"
+    replace: "Object groups"
+    word: true
 
   - trigger: "ot"
     replace: "other"
