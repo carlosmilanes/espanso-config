@@ -40,14 +40,6 @@ matches:
     replace: "Que"
     word: true
 
-  - trigger: "s"
-    replace: "se"
-    word: true
-
-  - trigger: "S"
-    replace: "Se"
-    word: true
-
   - trigger: "x"
     replace: "por"
     word: true
