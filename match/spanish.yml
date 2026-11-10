@@ -49,15 +49,6 @@ matches:
     word: true
 
   # --- Spanish abbreviations ---
-  # "{" is Shift+"[", so it gives the capitalized form.
-  - trigger: "["
-    replace: "con"
-    word: true
-
-  - trigger: "{"
-    replace: "Con"
-    word: true
-
   - trigger: "aa"
     replace: "ahora"
     propagate_case: true
