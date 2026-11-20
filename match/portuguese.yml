@@ -10,13 +10,19 @@ matches:
     replace: "ções"
     right_word: true
 
+  # Also fires standalone ("sao" -> "são"), since right_word only needs a
+  # boundary after the trigger.
+  - trigger: "sao"
+    replace: "são"
+    propagate_case: true
+    right_word: true
+
+  - trigger: "soes"
+    replace: "sões"
+    right_word: true
+
   # --- Portuguese abbreviations ---
   - trigger: "nao"
     replace: "não"
-    propagate_case: true
-    word: true
-
-  - trigger: "sao"
-    replace: "são"
     propagate_case: true
     word: true

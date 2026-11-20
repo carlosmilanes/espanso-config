@@ -23,6 +23,10 @@ matches:
     replace: "Kibana"
     word: true
 
+  - trigger: "op"
+    replace: "OpenSearch"
+    word: true
+
   # Always the product name "Slack", never lowercase - fixed
   # capitalization regardless of how typed (cf. "i"/"I" in base.yml), so
   # no propagate_case.

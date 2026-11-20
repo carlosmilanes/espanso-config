@@ -433,6 +433,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "cs"
+    replace: "concise"
+    word: true
+    propagate_case: true
+
   - trigger: "curr"
     replace: "current"
     word: true
@@ -525,6 +530,11 @@ matches:
 
   - trigger: "exs"
     replace: "examples"
+    word: true
+    propagate_case: true
+
+  - trigger: "fb"
+    replace: "feedback"
     word: true
     propagate_case: true
 
@@ -1564,7 +1574,7 @@ matches:
     word: true
     propagate_case: true
 
-  - trigger: "yyr"
+  - trigger: "yyrr"
     replace: "they're"
     word: true
     propagate_case: true
