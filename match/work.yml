@@ -47,12 +47,12 @@ matches:
   # groups in base.yml. Proper nouns with one fixed
   # capitalization, so no propagate_case (cf. "sk" -> "Slack" above).
 
-  - trigger: ";ch"
-    replace: "ChatGPT"
+  - trigger: ";cc"
+    replace: "Claude Code"
     word: true
 
-  - trigger: ";clc"
-    replace: "Claude Code"
+  - trigger: ";ch"
+    replace: "ChatGPT"
     word: true
 
   - trigger: ";fb"
