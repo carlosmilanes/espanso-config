@@ -23,7 +23,7 @@ matches:
     replace: "Kibana"
     word: true
 
-  - trigger: "op"
+  - trigger: "os"
     replace: "OpenSearch"
     word: true
 
