@@ -940,6 +940,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "rcm"
+    replace: "recommend"
+    word: true
+    propagate_case: true
+
+  - trigger: "rcms"
+    replace: "recommends"
+    word: true
+    propagate_case: true
+
   - trigger: "rd"
     replace: "ready"
     word: true
