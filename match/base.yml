@@ -257,6 +257,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "accd"
+    replace: "according"
+    word: true
+    propagate_case: true
+
+  - trigger: "accdl"
+    replace: "accordingly"
+    word: true
+    propagate_case: true
+
   - trigger: "actl"
     replace: "actually"
     word: true
@@ -930,6 +940,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "pvl"
+    replace: "previously"
+    word: true
+    propagate_case: true
+
   - trigger: "qn"
     replace: "question"
     word: true
@@ -1512,6 +1527,13 @@ matches:
 
   - trigger: "wlv"
     replace: "would've"
+    word: true
+    propagate_case: true
+
+  # "wsn" -> "wasn't". "was" has no shorthand of its own, but follows the
+  # same base + "n" negative-contraction pattern as the rest of this group.
+  - trigger: "wsn"
+    replace: "wasn't"
     word: true
     propagate_case: true
 
