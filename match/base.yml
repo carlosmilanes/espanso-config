@@ -673,6 +673,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "kbd"
+    replace: "keyboard"
+    word: true
+    propagate_case: true
+
+  - trigger: "kbdsc"
+    replace: "keyboard shortcut"
+    word: true
+    propagate_case: true
+
   - trigger: "kl"
     replace: "knowledge"
     word: true
