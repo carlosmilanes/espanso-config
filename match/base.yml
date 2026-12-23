@@ -184,12 +184,17 @@ matches:
   # --- Immediate newline shortcuts ---
   # Both fire the moment the trigger is typed - no word: / right_word:
   # option - so they take effect glued directly onto the end of the last
-  # word (e.g. "done;;" or "donelll"), no separator needed before or
+  # word (e.g. "donejj" or "donelll"), no separator needed before or
   # after. Both output a literal newline, so both need force_mode:
   # clipboard: a replacement containing "\n" otherwise injects via a
   # simulated Enter keypress, which submits the message in a chat box
   # instead of adding a line break; pasting via the clipboard avoids
   # firing that Enter keydown (scoped per-match). See CLAUDE.md.
+
+  # Paragraph break: new line with one blank line in between.
+  - trigger: "jj"
+    replace: "\n\n"
+    force_mode: clipboard
 
   # Markdown horizontal rule on its own line, e.g. to divide sections
   # while drafting a message to an LLM chat UI.
