@@ -448,6 +448,16 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "crr"
+    replace: "correct"
+    word: true
+    propagate_case: true
+
+  - trigger: "crrs"
+    replace: "corrects"
+    word: true
+    propagate_case: true
+
   - trigger: "cs"
     replace: "concise"
     word: true
