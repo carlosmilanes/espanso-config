@@ -182,17 +182,20 @@ matches:
     right_word: true
 
   # --- Immediate newline shortcuts ---
-  # Both fire the moment the trigger is typed - no word: / right_word:
-  # option - so they take effect glued directly onto the end of the last
-  # word (e.g. "donejj" or "donelll"), no separator needed before or
-  # after. Both output a literal newline, so both need force_mode:
-  # clipboard: a replacement containing "\n" otherwise injects via a
-  # simulated Enter keypress, which submits the message in a chat box
-  # instead of adding a line break; pasting via the clipboard avoids
-  # firing that Enter keydown (scoped per-match). See CLAUDE.md.
+  # No word: / right_word: option, so they work glued onto the end of the
+  # last word (e.g. "donejjj" or "donelll"). All output a literal newline,
+  # so all need force_mode: clipboard: a replacement containing "\n"
+  # otherwise injects via a simulated Enter keypress, which submits the
+  # message in a chat box instead of adding a line break. See CLAUDE.md.
+
+  # Line break. The trailing space is part of the trigger: a bare "jj"
+  # would fire before "jjj" could be typed.
+  - trigger: "jj "
+    replace: "\n"
+    force_mode: clipboard
 
   # Paragraph break: new line with one blank line in between.
-  - trigger: "jj"
+  - trigger: "jjj"
     replace: "\n\n"
     force_mode: clipboard
 
