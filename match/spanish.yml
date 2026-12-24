@@ -139,6 +139,11 @@ matches:
     propagate_case: true
     word: true
 
+  - trigger: "ee"
+    replace: "entre"
+    propagate_case: true
+    word: true
+
   - trigger: "ent"
     replace: "entonces"
     propagate_case: true
