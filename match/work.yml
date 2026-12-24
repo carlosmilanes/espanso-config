@@ -47,6 +47,10 @@ matches:
   # groups in base.yml. Proper nouns with one fixed
   # capitalization, so no propagate_case (cf. "sk" -> "Slack" above).
 
+  - trigger: ";bb"
+    replace: "BrandBastion"
+    word: true
+
   - trigger: ";cc"
     replace: "Claude Code"
     word: true
